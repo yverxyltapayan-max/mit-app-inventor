@@ -1,0 +1,139 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="global_declaration" id="ah_rooms" x="520" y="20">
+    <field name="NAME">allRooms</field>
+    <value name="VALUE"><block type="lists_create_with" id="ah_roomsl"><mutation items="0"></mutation></block></value>
+  </block>
+
+  <block type="component_event" id="ah_init" inline="false" x="20" y="20">
+    <mutation component_type="Form" is_generic="false" instance_name="Screen_AdminHub" event_name="Initialize"></mutation>
+    <field name="COMPONENT_SELECTOR" id="ah_initc" decomposable="false">Screen_AdminHub</field>
+    <statement name="DO">
+      <block type="component_method" id="ah_load">
+        <mutation component_type="FirebaseDB" method_name="GetValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+        <field name="COMPONENT_SELECTOR" id="ah_loadc" decomposable="false">FirebaseDB1</field>
+        <value name="ARG0"><block type="text" id="ah_loadt"><field name="TEXT">rooms</field></block></value>
+        <value name="ARG1"><block type="lists_create_with" id="ah_loadd"><mutation items="0"></mutation></block></value>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="ah_refresh" inline="false" x="20" y="140">
+    <mutation component_type="Button" is_generic="false" instance_name="btnRefresh" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="ah_refreshc" decomposable="false">btnRefresh</field>
+    <statement name="DO">
+      <block type="component_method" id="ah_load2">
+        <mutation component_type="FirebaseDB" method_name="GetValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+        <field name="COMPONENT_SELECTOR" id="ah_load2c" decomposable="false">FirebaseDB1</field>
+        <value name="ARG0"><block type="text" id="ah_load2t"><field name="TEXT">rooms</field></block></value>
+        <value name="ARG1"><block type="lists_create_with" id="ah_load2d"><mutation items="0"></mutation></block></value>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="ah_add" inline="false" x="20" y="260">
+    <mutation component_type="Button" is_generic="false" instance_name="btnAdd" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="ah_addc" decomposable="false">btnAdd</field>
+    <statement name="DO">
+      <block type="controls_openAnotherScreen" id="ah_oa">
+        <value name="SCREEN"><block type="text" id="ah_oat"><field name="TEXT">Screen_AdminAdd</field></block></value>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="ah_logout" inline="false" x="20" y="380">
+    <mutation component_type="Button" is_generic="false" instance_name="btnLogout" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="ah_logoutc" decomposable="false">btnLogout</field>
+    <statement name="DO">
+      <block type="controls_openAnotherScreen" id="ah_olo">
+        <value name="SCREEN"><block type="text" id="ah_olot"><field name="TEXT">Screen1</field></block></value>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="ah_got" inline="false" x="20" y="500">
+    <mutation component_type="FirebaseDB" is_generic="false" instance_name="FirebaseDB1" event_name="GotValue"></mutation>
+    <field name="COMPONENT_SELECTOR" id="ah_gotc" decomposable="false">FirebaseDB1</field>
+    <statement name="DO">
+      <block type="controls_if" id="ah_isrooms">
+        <value name="IF0">
+          <block type="text_compare" id="ah_tagrooms">
+            <field name="OP">EQUAL</field>
+            <value name="TEXT1"><block type="lexical_variable_get" id="ah_tag"><mutation></mutation><field name="VAR">tag</field></block></value>
+            <value name="TEXT2"><block type="text" id="ah_tagt"><field name="TEXT">rooms</field></block></value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="lexical_variable_set" id="ah_set">
+            <mutation></mutation>
+            <field name="VAR">global allRooms</field>
+            <value name="VALUE"><block type="lexical_variable_get" id="ah_val"><mutation></mutation><field name="VAR">value</field></block></value>
+            <next>
+              <block type="component_set_get" id="ah_lst">
+                <mutation component_type="ListView" set_or_get="set" property_name="Elements" is_generic="false" instance_name="lstRooms"></mutation>
+                <field name="COMPONENT_SELECTOR" id="ah_lstc" decomposable="false">lstRooms</field>
+                <field name="PROP" id="ah_lstp" decomposable="false">Elements</field>
+                <value name="VALUE"><block type="lexical_variable_get" id="ah_lstv"><mutation></mutation><field name="VAR">global allRooms</field></block></value>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="ah_del" inline="false" x="20" y="760">
+    <mutation component_type="Button" is_generic="false" instance_name="btnDelete" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="ah_delc" decomposable="false">btnDelete</field>
+    <statement name="DO">
+      <block type="controls_if" id="ah_delif">
+        <mutation else="1"></mutation>
+        <value name="IF0">
+          <block type="text_isEmpty" id="ah_delempty">
+            <value name="VALUE">
+              <block type="component_set_get" id="ah_delse">
+                <mutation component_type="ListView" set_or_get="get" property_name="Selection" is_generic="false" instance_name="lstRooms"></mutation>
+                <field name="COMPONENT_SELECTOR" id="ah_delsec" decomposable="false">lstRooms</field>
+                <field name="PROP" id="ah_delsep" decomposable="false">Selection</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="component_method" id="ah_delalert">
+            <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="ah_delalertc" decomposable="false">Notifier1</field>
+            <value name="ARG0"><block type="text" id="ah_delalertt"><field name="TEXT">Select a room to delete</field></block></value>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="lists_remove_item" id="ah_remove">
+            <value name="LIST"><block type="lexical_variable_get" id="ah_removel"><mutation></mutation><field name="VAR">global allRooms</field></block></value>
+            <value name="INDEX">
+              <block type="component_set_get" id="ah_delidx">
+                <mutation component_type="ListView" set_or_get="get" property_name="SelectionIndex" is_generic="false" instance_name="lstRooms"></mutation>
+                <field name="COMPONENT_SELECTOR" id="ah_delidxc" decomposable="false">lstRooms</field>
+                <field name="PROP" id="ah_delidxp" decomposable="false">SelectionIndex</field>
+              </block>
+            </value>
+            <next>
+              <block type="component_method" id="ah_store">
+                <mutation component_type="FirebaseDB" method_name="StoreValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+                <field name="COMPONENT_SELECTOR" id="ah_storec" decomposable="false">FirebaseDB1</field>
+                <value name="ARG0"><block type="text" id="ah_storet"><field name="TEXT">rooms</field></block></value>
+                <value name="ARG1"><block type="lexical_variable_get" id="ah_storev"><mutation></mutation><field name="VAR">global allRooms</field></block></value>
+                <next>
+                  <block type="component_set_get" id="ah_lst2">
+                    <mutation component_type="ListView" set_or_get="set" property_name="Elements" is_generic="false" instance_name="lstRooms"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="ah_lst2c" decomposable="false">lstRooms</field>
+                    <field name="PROP" id="ah_lst2p" decomposable="false">Elements</field>
+                    <value name="VALUE"><block type="lexical_variable_get" id="ah_lst2v"><mutation></mutation><field name="VAR">global allRooms</field></block></value>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+</xml>

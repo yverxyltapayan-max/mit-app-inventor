@@ -1,0 +1,242 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="global_declaration" id="o_keys" x="520" y="20">
+    <field name="NAME">orderKeys</field>
+    <value name="VALUE"><block type="lists_create_with" id="o_keysl"><mutation items="0"></mutation></block></value>
+  </block>
+  <block type="global_declaration" id="o_vals" x="520" y="80">
+    <field name="NAME">orderVals</field>
+    <value name="VALUE"><block type="lists_create_with" id="o_valsl"><mutation items="0"></mutation></block></value>
+  </block>
+
+  <block type="component_event" id="o_init" inline="false" x="20" y="20">
+    <mutation component_type="Form" is_generic="false" instance_name="Screen_Orders" event_name="Initialize"></mutation>
+    <field name="COMPONENT_SELECTOR" id="o_initc" decomposable="false">Screen_Orders</field>
+    <statement name="DO">
+      <block type="component_method" id="o_get">
+        <mutation component_type="FirebaseDB" method_name="GetValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+        <field name="COMPONENT_SELECTOR" id="o_getc" decomposable="false">FirebaseDB1</field>
+        <value name="ARG0"><block type="text" id="o_gett"><field name="TEXT">orderList</field></block></value>
+        <value name="ARG1"><block type="lists_create_with" id="o_getd"><mutation items="0"></mutation></block></value>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="o_got" inline="false" x="20" y="140">
+    <mutation component_type="FirebaseDB" is_generic="false" instance_name="FirebaseDB1" event_name="GotValue"></mutation>
+    <field name="COMPONENT_SELECTOR" id="o_gotc" decomposable="false">FirebaseDB1</field>
+    <statement name="DO">
+      <block type="controls_if" id="o_gif">
+        <value name="IF0">
+          <block type="text_compare" id="o_gtag">
+            <field name="OP">EQUAL</field>
+            <value name="TEXT1"><block type="lexical_variable_get" id="o_tag"><mutation></mutation><field name="VAR">tag</field></block></value>
+            <value name="TEXT2"><block type="text" id="o_tagt"><field name="TEXT">orderList</field></block></value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="controls_if" id="o_emptyif">
+            <mutation else="1"></mutation>
+            <value name="IF0">
+              <block type="lists_is_empty" id="o_isempty">
+                <value name="LIST"><block type="lexical_variable_get" id="o_val"><mutation></mutation><field name="VAR">value</field></block></value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="component_set_get" id="o_none">
+                <mutation component_type="ListView" set_or_get="set" property_name="ElementsFromString" is_generic="false" instance_name="lstOrders"></mutation>
+                <field name="COMPONENT_SELECTOR" id="o_nonec" decomposable="false">lstOrders</field>
+                <field name="PROP" id="o_nonep" decomposable="false">ElementsFromString</field>
+                <value name="VALUE"><block type="text" id="o_nonet"><field name="TEXT">No orders yet - place one from Cart</field></block></value>
+              </block>
+            </statement>
+            <statement name="ELSE">
+              <block type="component_set_get" id="o_set">
+                <mutation component_type="ListView" set_or_get="set" property_name="Elements" is_generic="false" instance_name="lstOrders"></mutation>
+                <field name="COMPONENT_SELECTOR" id="o_setc" decomposable="false">lstOrders</field>
+                <field name="PROP" id="o_setp" decomposable="false">Elements</field>
+                <value name="VALUE"><block type="lexical_variable_get" id="o_val2"><mutation></mutation><field name="VAR">value</field></block></value>
+              </block>
+            </statement>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="o_ref" inline="false" x="20" y="420">
+    <mutation component_type="Button" is_generic="false" instance_name="btnRefresh" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="o_refc" decomposable="false">btnRefresh</field>
+    <statement name="DO">
+      <block type="component_method" id="o_refget">
+        <mutation component_type="FirebaseDB" method_name="GetValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+        <field name="COMPONENT_SELECTOR" id="o_refgetc" decomposable="false">FirebaseDB1</field>
+        <value name="ARG0"><block type="text" id="o_refgett"><field name="TEXT">orderList</field></block></value>
+        <value name="ARG1"><block type="lists_create_with" id="o_refgetd"><mutation items="0"></mutation></block></value>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="o_upd" inline="false" x="20" y="540">
+    <mutation component_type="Button" is_generic="false" instance_name="btnUpdateStatus" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="o_updc" decomposable="false">btnUpdateStatus</field>
+    <statement name="DO">
+      <block type="controls_if" id="o_uif">
+        <mutation else="1"></mutation>
+        <value name="IF0">
+          <block type="text_isEmpty" id="o_usem">
+            <value name="VALUE">
+              <block type="component_set_get" id="o_usel">
+                <mutation component_type="ListView" set_or_get="get" property_name="Selection" is_generic="false" instance_name="lstOrders"></mutation>
+                <field name="COMPONENT_SELECTOR" id="o_uselc" decomposable="false">lstOrders</field>
+                <field name="PROP" id="o_uselp" decomposable="false">Selection</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="component_method" id="o_ufail">
+            <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="o_ufailc" decomposable="false">Notifier1</field>
+            <value name="ARG0"><block type="text" id="o_ufailt"><field name="TEXT">Select an order first</field></block></value>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="component_method" id="o_ustore">
+            <mutation component_type="FirebaseDB" method_name="AppendValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="o_ustorec" decomposable="false">FirebaseDB1</field>
+            <value name="ARG0"><block type="text" id="o_ustoret"><field name="TEXT">orderList</field></block></value>
+            <value name="ARG1">
+              <block type="text_join" id="o_uj">
+                <mutation items="4"></mutation>
+                <value name="ADD0">
+                  <block type="component_set_get" id="o_usel2">
+                    <mutation component_type="ListView" set_or_get="get" property_name="Selection" is_generic="false" instance_name="lstOrders"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="o_usel2c" decomposable="false">lstOrders</field>
+                    <field name="PROP" id="o_usel2p" decomposable="false">Selection</field>
+                  </block>
+                </value>
+                <value name="ADD1"><block type="text" id="o_us1"><field name="TEXT"> >> </field></block></value>
+                <value name="ADD2">
+                  <block type="component_set_get" id="o_ust">
+                    <mutation component_type="Spinner" set_or_get="get" property_name="Selection" is_generic="false" instance_name="spnStatus"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="o_ustc" decomposable="false">spnStatus</field>
+                    <field name="PROP" id="o_ustp" decomposable="false">Selection</field>
+                  </block>
+                </value>
+                <value name="ADD3"><block type="text" id="o_us2"><field name="TEXT"></field></block></value>
+              </block>
+            </value>
+            <next>
+              <block type="component_method" id="o_uok">
+                <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+                <field name="COMPONENT_SELECTOR" id="o_uokc" decomposable="false">Notifier1</field>
+                <value name="ARG0"><block type="text" id="o_uokt"><field name="TEXT">Status update saved. Tap Refresh.</field></block></value>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="o_rate" inline="false" x="20" y="860">
+    <mutation component_type="Button" is_generic="false" instance_name="btnSubmitRating" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="o_ratec" decomposable="false">btnSubmitRating</field>
+    <statement name="DO">
+      <block type="component_method" id="o_rstore">
+        <mutation component_type="FirebaseDB" method_name="AppendValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+        <field name="COMPONENT_SELECTOR" id="o_rstorec" decomposable="false">FirebaseDB1</field>
+        <value name="ARG0"><block type="text" id="o_rstoret"><field name="TEXT">ratings</field></block></value>
+        <value name="ARG1">
+          <block type="text_join" id="o_rj">
+            <mutation items="5"></mutation>
+            <value name="ADD0">
+              <block type="component_method" id="o_ru">
+                <mutation component_type="TinyDB" method_name="GetValue" is_generic="false" instance_name="TinyDB1"></mutation>
+                <field name="COMPONENT_SELECTOR" id="o_ruc" decomposable="false">TinyDB1</field>
+                <value name="ARG0"><block type="text" id="o_rut"><field name="TEXT">username</field></block></value>
+                <value name="ARG1"><block type="text" id="o_rud"><field name="TEXT">user</field></block></value>
+              </block>
+            </value>
+            <value name="ADD1"><block type="text" id="o_rs1"><field name="TEXT">: </field></block></value>
+            <value name="ADD2">
+              <block type="component_set_get" id="o_rstars">
+                <mutation component_type="Spinner" set_or_get="get" property_name="Selection" is_generic="false" instance_name="spnRating"></mutation>
+                <field name="COMPONENT_SELECTOR" id="o_rstarsc" decomposable="false">spnRating</field>
+                <field name="PROP" id="o_rstarsp" decomposable="false">Selection</field>
+              </block>
+            </value>
+            <value name="ADD3"><block type="text" id="o_rs2"><field name="TEXT"> - </field></block></value>
+            <value name="ADD4">
+              <block type="component_set_get" id="o_rfb">
+                <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtFeedback"></mutation>
+                <field name="COMPONENT_SELECTOR" id="o_rfbc" decomposable="false">txtFeedback</field>
+                <field name="PROP" id="o_rfbp" decomposable="false">Text</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="component_method" id="o_rok">
+            <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="o_rokc" decomposable="false">Notifier1</field>
+            <value name="ARG0"><block type="text" id="o_rokt"><field name="TEXT">Thanks for your feedback!</field></block></value>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="o_call" inline="false" x="20" y="1120">
+    <mutation component_type="Button" is_generic="false" instance_name="btnCallRider" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="o_callc" decomposable="false">btnCallRider</field>
+    <statement name="DO">
+      <block type="component_set_get" id="o_ph">
+        <mutation component_type="PhoneCall" set_or_get="set" property_name="PhoneNumber" is_generic="false" instance_name="PhoneCall1"></mutation>
+        <field name="COMPONENT_SELECTOR" id="o_phc" decomposable="false">PhoneCall1</field>
+        <field name="PROP" id="o_php" decomposable="false">PhoneNumber</field>
+        <value name="VALUE"><block type="text" id="o_pht"><field name="TEXT">09179876543</field></block></value>
+        <next>
+          <block type="component_method" id="o_mk">
+            <mutation component_type="PhoneCall" method_name="MakePhoneCall" is_generic="false" instance_name="PhoneCall1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="o_mkc" decomposable="false">PhoneCall1</field>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="o_back" inline="false" x="20" y="1280">
+    <mutation component_type="Button" is_generic="false" instance_name="btnBack" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="o_backc" decomposable="false">btnBack</field>
+    <statement name="DO">
+      <block type="controls_if" id="o_bif">
+        <mutation else="1"></mutation>
+        <value name="IF0">
+          <block type="text_compare" id="o_br">
+            <field name="OP">EQUAL</field>
+            <value name="TEXT1">
+              <block type="component_method" id="o_bru">
+                <mutation component_type="TinyDB" method_name="GetValue" is_generic="false" instance_name="TinyDB1"></mutation>
+                <field name="COMPONENT_SELECTOR" id="o_bruc" decomposable="false">TinyDB1</field>
+                <value name="ARG0"><block type="text" id="o_brut"><field name="TEXT">role</field></block></value>
+                <value name="ARG1"><block type="text" id="o_brud"><field name="TEXT">Customer</field></block></value>
+              </block>
+            </value>
+            <value name="TEXT2"><block type="text" id="o_bs"><field name="TEXT">Seller</field></block></value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="controls_openAnotherScreen" id="o_bsell">
+            <value name="SCREEN"><block type="text" id="o_bsellt"><field name="TEXT">Screen_Seller</field></block></value>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="controls_openAnotherScreen" id="o_bmenu">
+            <value name="SCREEN"><block type="text" id="o_bmenut"><field name="TEXT">Screen_Menu</field></block></value>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+</xml>

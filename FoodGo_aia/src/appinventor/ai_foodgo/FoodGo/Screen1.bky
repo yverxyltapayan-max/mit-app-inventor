@@ -1,0 +1,505 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="global_declaration" id="g_pending" x="520" y="20">
+    <field name="NAME">pendingUser</field>
+    <value name="VALUE"><block type="text" id="g_pendingt"><field name="TEXT"></field></block></value>
+  </block>
+  <block type="global_declaration" id="g_role" x="520" y="80">
+    <field name="NAME">savedRole</field>
+    <value name="VALUE"><block type="text" id="g_rolet"><field name="TEXT">Customer</field></block></value>
+  </block>
+
+  <block type="component_event" id="s1_init" inline="false" x="20" y="20">
+    <mutation component_type="Form" is_generic="false" instance_name="Screen1" event_name="Initialize"></mutation>
+    <field name="COMPONENT_SELECTOR" id="s1_initc" decomposable="false">Screen1</field>
+    <statement name="DO">
+      <block type="component_set_get" id="s1_clr">
+        <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblStatus"></mutation>
+        <field name="COMPONENT_SELECTOR" id="s1_clrc" decomposable="false">lblStatus</field>
+        <field name="PROP" id="s1_clrp" decomposable="false">Text</field>
+        <value name="VALUE"><block type="text" id="s1_clrt"><field name="TEXT"></field></block></value>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="s1_reg" inline="false" x="20" y="140">
+    <mutation component_type="Button" is_generic="false" instance_name="btnRegister" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="s1_regc" decomposable="false">btnRegister</field>
+    <statement name="DO">
+      <block type="controls_if" id="s1_regif">
+        <mutation elseif="1" else="1"></mutation>
+        <value name="IF0">
+          <block type="logic_operation" id="s1_regor">
+            <field name="OP">OR</field>
+            <value name="A">
+              <block type="text_isEmpty" id="s1_reu">
+                <value name="VALUE">
+                  <block type="component_set_get" id="s1_gu">
+                    <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtUsername"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="s1_guc" decomposable="false">txtUsername</field>
+                    <field name="PROP" id="s1_gup" decomposable="false">Text</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <value name="B">
+              <block type="text_isEmpty" id="s1_rep">
+                <value name="VALUE">
+                  <block type="component_set_get" id="s1_gp">
+                    <mutation component_type="PasswordTextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtPassword"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="s1_gpc" decomposable="false">txtPassword</field>
+                    <field name="PROP" id="s1_gpp" decomposable="false">Text</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="component_method" id="s1_regn">
+            <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="s1_regnc" decomposable="false">Notifier1</field>
+            <value name="ARG0"><block type="text" id="s1_regnt"><field name="TEXT">Enter username and password</field></block></value>
+          </block>
+        </statement>
+        <value name="IF1">
+          <block type="logic_operation" id="s1_bador">
+            <field name="OP">OR</field>
+            <value name="A">
+              <block type="text_contains" id="s1_hasat">
+                <value name="TEXT">
+                  <block type="component_set_get" id="s1_bu">
+                    <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtUsername"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="s1_buc" decomposable="false">txtUsername</field>
+                    <field name="PROP" id="s1_bup" decomposable="false">Text</field>
+                  </block>
+                </value>
+                <value name="PIECE"><block type="text" id="s1_at"><field name="TEXT">@</field></block></value>
+              </block>
+            </value>
+            <value name="B">
+              <block type="text_contains" id="s1_hasdot">
+                <value name="TEXT">
+                  <block type="component_set_get" id="s1_bu2">
+                    <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtUsername"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="s1_bu2c" decomposable="false">txtUsername</field>
+                    <field name="PROP" id="s1_bu2p" decomposable="false">Text</field>
+                  </block>
+                </value>
+                <value name="PIECE"><block type="text" id="s1_dot"><field name="TEXT">.</field></block></value>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO1">
+          <block type="component_method" id="s1_bademail">
+            <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="s1_bademailc" decomposable="false">Notifier1</field>
+            <value name="ARG0"><block type="text" id="s1_bademailt"><field name="TEXT">Do not use email. Use simple username like juan123</field></block></value>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="component_method" id="s1_storepass">
+            <mutation component_type="FirebaseDB" method_name="StoreValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="s1_storepassc" decomposable="false">FirebaseDB1</field>
+            <value name="ARG0">
+              <block type="text_join" id="s1_tagp">
+                <mutation items="2"></mutation>
+                <value name="ADD0"><block type="text" id="s1_tagpa"><field name="TEXT">pass_</field></block></value>
+                <value name="ADD1">
+                  <block type="component_set_get" id="s1_tagpu">
+                    <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtUsername"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="s1_tagpuc" decomposable="false">txtUsername</field>
+                    <field name="PROP" id="s1_tagpup" decomposable="false">Text</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <value name="ARG1">
+              <block type="component_set_get" id="s1_valp">
+                <mutation component_type="PasswordTextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtPassword"></mutation>
+                <field name="COMPONENT_SELECTOR" id="s1_valpc" decomposable="false">txtPassword</field>
+                <field name="PROP" id="s1_valpp" decomposable="false">Text</field>
+              </block>
+            </value>
+            <next>
+              <block type="component_method" id="s1_storerole">
+                <mutation component_type="FirebaseDB" method_name="StoreValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+                <field name="COMPONENT_SELECTOR" id="s1_storerolec" decomposable="false">FirebaseDB1</field>
+                <value name="ARG0">
+                  <block type="text_join" id="s1_tagr">
+                    <mutation items="2"></mutation>
+                    <value name="ADD0"><block type="text" id="s1_tagra"><field name="TEXT">role_</field></block></value>
+                    <value name="ADD1">
+                      <block type="component_set_get" id="s1_tagru">
+                        <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtUsername"></mutation>
+                        <field name="COMPONENT_SELECTOR" id="s1_tagruc" decomposable="false">txtUsername</field>
+                        <field name="PROP" id="s1_tagrup" decomposable="false">Text</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <value name="ARG1">
+                  <block type="component_set_get" id="s1_role">
+                    <mutation component_type="Spinner" set_or_get="get" property_name="Selection" is_generic="false" instance_name="spnRole"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="s1_rolec" decomposable="false">spnRole</field>
+                    <field name="PROP" id="s1_rolep" decomposable="false">Selection</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="controls_if" id="s1_ifride">
+                    <value name="IF0">
+                      <block type="text_compare" id="s1_isride">
+                        <field name="OP">EQUAL</field>
+                        <value name="TEXT1">
+                          <block type="component_set_get" id="s1_role3">
+                            <mutation component_type="Spinner" set_or_get="get" property_name="Selection" is_generic="false" instance_name="spnRole"></mutation>
+                            <field name="COMPONENT_SELECTOR" id="s1_role3c" decomposable="false">spnRole</field>
+                            <field name="PROP" id="s1_role3p" decomposable="false">Selection</field>
+                          </block>
+                        </value>
+                        <value name="TEXT2"><block type="text" id="s1_ridetxt"><field name="TEXT">Rider</field></block></value>
+                      </block>
+                    </value>
+                    <statement name="DO0">
+                      <block type="component_method" id="s1_addrider">
+                        <mutation component_type="FirebaseDB" method_name="StoreValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+                        <field name="COMPONENT_SELECTOR" id="s1_addriderc" decomposable="false">FirebaseDB1</field>
+                        <value name="ARG0"><block type="text" id="s1_addridert"><field name="TEXT">activeDriver</field></block></value>
+                        <value name="ARG1">
+                          <block type="component_set_get" id="s1_ridername">
+                            <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtUsername"></mutation>
+                            <field name="COMPONENT_SELECTOR" id="s1_ridernamec" decomposable="false">txtUsername</field>
+                            <field name="PROP" id="s1_ridernamep" decomposable="false">Text</field>
+                          </block>
+                        </value>
+                      </block>
+                    </statement>
+                    <next>
+                  <block type="component_method" id="s1_regok">
+                    <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="s1_regokc" decomposable="false">Notifier1</field>
+                    <value name="ARG0">
+                      <block type="text_join" id="s1_regokj">
+                        <mutation items="3"></mutation>
+                        <value name="ADD0"><block type="text" id="s1_regokt"><field name="TEXT">Saved! Role = </field></block></value>
+                        <value name="ADD1">
+                          <block type="component_set_get" id="s1_role2">
+                            <mutation component_type="Spinner" set_or_get="get" property_name="Selection" is_generic="false" instance_name="spnRole"></mutation>
+                            <field name="COMPONENT_SELECTOR" id="s1_role2c" decomposable="false">spnRole</field>
+                            <field name="PROP" id="s1_role2p" decomposable="false">Selection</field>
+                          </block>
+                        </value>
+                        <value name="ADD2"><block type="text" id="s1_regok2"><field name="TEXT">. Now tap Login.</field></block></value>
+                      </block>
+                    </value>
+                  </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="s1_login" inline="false" x="20" y="780">
+    <mutation component_type="Button" is_generic="false" instance_name="btnLogin" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="s1_loginc" decomposable="false">btnLogin</field>
+    <statement name="DO">
+      <block type="controls_if" id="s1_lif">
+        <mutation elseif="1" else="1"></mutation>
+        <value name="IF0">
+          <block type="logic_operation" id="s1_lor">
+            <field name="OP">OR</field>
+            <value name="A">
+              <block type="text_isEmpty" id="s1_leu">
+                <value name="VALUE">
+                  <block type="component_set_get" id="s1_lgu">
+                    <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtUsername"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="s1_lguc" decomposable="false">txtUsername</field>
+                    <field name="PROP" id="s1_lgup" decomposable="false">Text</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <value name="B">
+              <block type="text_isEmpty" id="s1_lep">
+                <value name="VALUE">
+                  <block type="component_set_get" id="s1_lgp">
+                    <mutation component_type="PasswordTextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtPassword"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="s1_lgpc" decomposable="false">txtPassword</field>
+                    <field name="PROP" id="s1_lgpp" decomposable="false">Text</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="component_method" id="s1_ln">
+            <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="s1_lnc" decomposable="false">Notifier1</field>
+            <value name="ARG0"><block type="text" id="s1_lnt"><field name="TEXT">Enter username and password</field></block></value>
+          </block>
+        </statement>
+        <value name="IF1">
+          <block type="logic_operation" id="s1_lbad">
+            <field name="OP">OR</field>
+            <value name="A">
+              <block type="text_contains" id="s1_lat">
+                <value name="TEXT">
+                  <block type="component_set_get" id="s1_lu1">
+                    <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtUsername"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="s1_lu1c" decomposable="false">txtUsername</field>
+                    <field name="PROP" id="s1_lu1p" decomposable="false">Text</field>
+                  </block>
+                </value>
+                <value name="PIECE"><block type="text" id="s1_latp"><field name="TEXT">@</field></block></value>
+              </block>
+            </value>
+            <value name="B">
+              <block type="text_contains" id="s1_ldot">
+                <value name="TEXT">
+                  <block type="component_set_get" id="s1_lu2">
+                    <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtUsername"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="s1_lu2c" decomposable="false">txtUsername</field>
+                    <field name="PROP" id="s1_lu2p" decomposable="false">Text</field>
+                  </block>
+                </value>
+                <value name="PIECE"><block type="text" id="s1_ldotp"><field name="TEXT">.</field></block></value>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO1">
+          <block type="component_method" id="s1_lemail">
+            <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="s1_lemailc" decomposable="false">Notifier1</field>
+            <value name="ARG0"><block type="text" id="s1_lemailt"><field name="TEXT">Do not use email. Use simple username</field></block></value>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="lexical_variable_set" id="s1_setpending">
+            <mutation></mutation>
+            <field name="VAR">global pendingUser</field>
+            <value name="VALUE">
+              <block type="component_set_get" id="s1_pendu">
+                <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtUsername"></mutation>
+                <field name="COMPONENT_SELECTOR" id="s1_penduc" decomposable="false">txtUsername</field>
+                <field name="PROP" id="s1_pendup" decomposable="false">Text</field>
+              </block>
+            </value>
+            <next>
+              <block type="component_set_get" id="s1_st">
+                <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblStatus"></mutation>
+                <field name="COMPONENT_SELECTOR" id="s1_stc" decomposable="false">lblStatus</field>
+                <field name="PROP" id="s1_stp" decomposable="false">Text</field>
+                <value name="VALUE"><block type="text" id="s1_stt"><field name="TEXT">Checking password...</field></block></value>
+                <next>
+                  <block type="component_method" id="s1_getpass">
+                    <mutation component_type="FirebaseDB" method_name="GetValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="s1_getpassc" decomposable="false">FirebaseDB1</field>
+                    <value name="ARG0">
+                      <block type="text_join" id="s1_ltag">
+                        <mutation items="2"></mutation>
+                        <value name="ADD0"><block type="text" id="s1_ltaga"><field name="TEXT">pass_</field></block></value>
+                        <value name="ADD1"><block type="lexical_variable_get" id="s1_ltagu"><mutation></mutation><field name="VAR">global pendingUser</field></block></value>
+                      </block>
+                    </value>
+                    <value name="ARG1"><block type="text" id="s1_ldef"><field name="TEXT"></field></block></value>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="s1_got" inline="false" x="20" y="1280">
+    <mutation component_type="FirebaseDB" is_generic="false" instance_name="FirebaseDB1" event_name="GotValue"></mutation>
+    <field name="COMPONENT_SELECTOR" id="s1_gotc" decomposable="false">FirebaseDB1</field>
+    <statement name="DO">
+      <block type="controls_if" id="s1_passif">
+        <mutation elseif="1"></mutation>
+        <value name="IF0">
+          <block type="text_contains" id="s1_istagpass">
+            <value name="TEXT"><block type="lexical_variable_get" id="s1_tag1"><mutation></mutation><field name="VAR">tag</field></block></value>
+            <value name="PIECE"><block type="text" id="s1_piecep"><field name="TEXT">pass_</field></block></value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="controls_if" id="s1_pwcheck">
+            <mutation elseif="1" else="1"></mutation>
+            <value name="IF0">
+              <block type="text_isEmpty" id="s1_nopass">
+                <value name="VALUE"><block type="lexical_variable_get" id="s1_val1"><mutation></mutation><field name="VAR">value</field></block></value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="component_method" id="s1_nofound">
+                <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+                <field name="COMPONENT_SELECTOR" id="s1_nofoundc" decomposable="false">Notifier1</field>
+                <value name="ARG0"><block type="text" id="s1_nofoundt"><field name="TEXT">Account not found. Delete old users in Firebase, then Create Account again.</field></block></value>
+              </block>
+            </statement>
+            <value name="IF1">
+              <block type="text_compare" id="s1_pwok">
+                <field name="OP">EQUAL</field>
+                <value name="TEXT1"><block type="lexical_variable_get" id="s1_val2"><mutation></mutation><field name="VAR">value</field></block></value>
+                <value name="TEXT2">
+                  <block type="component_set_get" id="s1_entered">
+                    <mutation component_type="PasswordTextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtPassword"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="s1_enteredc" decomposable="false">txtPassword</field>
+                    <field name="PROP" id="s1_enteredp" decomposable="false">Text</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO1">
+              <block type="component_set_get" id="s1_st2">
+                <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblStatus"></mutation>
+                <field name="COMPONENT_SELECTOR" id="s1_st2c" decomposable="false">lblStatus</field>
+                <field name="PROP" id="s1_st2p" decomposable="false">Text</field>
+                <value name="VALUE"><block type="text" id="s1_st2t"><field name="TEXT">Loading role...</field></block></value>
+                <next>
+                  <block type="component_method" id="s1_getrole">
+                    <mutation component_type="FirebaseDB" method_name="GetValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="s1_getrolec" decomposable="false">FirebaseDB1</field>
+                    <value name="ARG0">
+                      <block type="text_join" id="s1_rtag">
+                        <mutation items="2"></mutation>
+                        <value name="ADD0"><block type="text" id="s1_rtaga"><field name="TEXT">role_</field></block></value>
+                        <value name="ADD1"><block type="lexical_variable_get" id="s1_rtagu"><mutation></mutation><field name="VAR">global pendingUser</field></block></value>
+                      </block>
+                    </value>
+                    <value name="ARG1"><block type="text" id="s1_rdef"><field name="TEXT">Customer</field></block></value>
+                  </block>
+                </next>
+              </block>
+            </statement>
+            <statement name="ELSE">
+              <block type="component_method" id="s1_badpw">
+                <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+                <field name="COMPONENT_SELECTOR" id="s1_badpwc" decomposable="false">Notifier1</field>
+                <value name="ARG0"><block type="text" id="s1_badpwt"><field name="TEXT">Wrong password</field></block></value>
+              </block>
+            </statement>
+          </block>
+        </statement>
+        <value name="IF1">
+          <block type="text_contains" id="s1_istagrole">
+            <value name="TEXT"><block type="lexical_variable_get" id="s1_tag2"><mutation></mutation><field name="VAR">tag</field></block></value>
+            <value name="PIECE"><block type="text" id="s1_piecer"><field name="TEXT">role_</field></block></value>
+          </block>
+        </value>
+        <statement name="DO1">
+          <block type="lexical_variable_set" id="s1_setrole">
+            <mutation></mutation>
+            <field name="VAR">global savedRole</field>
+            <value name="VALUE"><block type="lexical_variable_get" id="s1_valrole"><mutation></mutation><field name="VAR">value</field></block></value>
+            <next>
+              <block type="component_method" id="s1_su">
+                <mutation component_type="TinyDB" method_name="StoreValue" is_generic="false" instance_name="TinyDB1"></mutation>
+                <field name="COMPONENT_SELECTOR" id="s1_suc" decomposable="false">TinyDB1</field>
+                <value name="ARG0"><block type="text" id="s1_sut"><field name="TEXT">username</field></block></value>
+                <value name="ARG1"><block type="lexical_variable_get" id="s1_suu"><mutation></mutation><field name="VAR">global pendingUser</field></block></value>
+                <next>
+                  <block type="component_method" id="s1_sr">
+                    <mutation component_type="TinyDB" method_name="StoreValue" is_generic="false" instance_name="TinyDB1"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="s1_src" decomposable="false">TinyDB1</field>
+                    <value name="ARG0"><block type="text" id="s1_srt"><field name="TEXT">role</field></block></value>
+                    <value name="ARG1"><block type="lexical_variable_get" id="s1_srr"><mutation></mutation><field name="VAR">global savedRole</field></block></value>
+                    <next>
+                      <block type="component_method" id="s1_sc">
+                        <mutation component_type="TinyDB" method_name="StoreValue" is_generic="false" instance_name="TinyDB1"></mutation>
+                        <field name="COMPONENT_SELECTOR" id="s1_scc" decomposable="false">TinyDB1</field>
+                        <value name="ARG0"><block type="text" id="s1_sct"><field name="TEXT">cart</field></block></value>
+                        <value name="ARG1"><block type="lists_create_with" id="s1_scl"><mutation items="0"></mutation></block></value>
+                        <next>
+                          <block type="component_method" id="s1_okmsg">
+                            <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+                            <field name="COMPONENT_SELECTOR" id="s1_okmsgc" decomposable="false">Notifier1</field>
+                            <value name="ARG0">
+                              <block type="text_join" id="s1_okj">
+                                <mutation items="2"></mutation>
+                                <value name="ADD0"><block type="text" id="s1_okt"><field name="TEXT">Welcome! Role: </field></block></value>
+                                <value name="ADD1"><block type="lexical_variable_get" id="s1_okr"><mutation></mutation><field name="VAR">global savedRole</field></block></value>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="controls_if" id="s1_roleif">
+                                <mutation elseif="1" else="1"></mutation>
+                                <value name="IF0">
+                                  <block type="text_compare" id="s1_iscust">
+                                    <field name="OP">EQUAL</field>
+                                    <value name="TEXT1"><block type="lexical_variable_get" id="s1_rc"><mutation></mutation><field name="VAR">global savedRole</field></block></value>
+                                    <value name="TEXT2"><block type="text" id="s1_tcust"><field name="TEXT">Customer</field></block></value>
+                                  </block>
+                                </value>
+                                <statement name="DO0">
+                                  <block type="controls_openAnotherScreen" id="s1_om">
+                                    <value name="SCREEN"><block type="text" id="s1_omt"><field name="TEXT">Screen_Menu</field></block></value>
+                                  </block>
+                                </statement>
+                                <value name="IF1">
+                                  <block type="text_compare" id="s1_issell">
+                                    <field name="OP">EQUAL</field>
+                                    <value name="TEXT1"><block type="lexical_variable_get" id="s1_rs"><mutation></mutation><field name="VAR">global savedRole</field></block></value>
+                                    <value name="TEXT2"><block type="text" id="s1_tsell"><field name="TEXT">Seller</field></block></value>
+                                  </block>
+                                </value>
+                                <statement name="DO1">
+                                  <block type="controls_openAnotherScreen" id="s1_os">
+                                    <value name="SCREEN"><block type="text" id="s1_ost"><field name="TEXT">Screen_Seller</field></block></value>
+                                  </block>
+                                </statement>
+                                <statement name="ELSE">
+                                  <block type="controls_if" id="s1_rideif">
+                                    <mutation else="1"></mutation>
+                                    <value name="IF0">
+                                      <block type="text_compare" id="s1_isride2">
+                                        <field name="OP">EQUAL</field>
+                                        <value name="TEXT1"><block type="lexical_variable_get" id="s1_rr"><mutation></mutation><field name="VAR">global savedRole</field></block></value>
+                                        <value name="TEXT2"><block type="text" id="s1_tride"><field name="TEXT">Rider</field></block></value>
+                                      </block>
+                                    </value>
+                                    <statement name="DO0">
+                                      <block type="component_method" id="s1_savedriver">
+                                        <mutation component_type="FirebaseDB" method_name="StoreValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+                                        <field name="COMPONENT_SELECTOR" id="s1_savedriverc" decomposable="false">FirebaseDB1</field>
+                                        <value name="ARG0"><block type="text" id="s1_savedrivert"><field name="TEXT">activeDriver</field></block></value>
+                                        <value name="ARG1"><block type="lexical_variable_get" id="s1_savedrivern"><mutation></mutation><field name="VAR">global pendingUser</field></block></value>
+                                        <next>
+                                          <block type="controls_openAnotherScreen" id="s1_or">
+                                            <value name="SCREEN"><block type="text" id="s1_ort"><field name="TEXT">Screen_Rider</field></block></value>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </statement>
+                                    <statement name="ELSE">
+                                      <block type="controls_openAnotherScreen" id="s1_odef">
+                                        <value name="SCREEN"><block type="text" id="s1_odeft"><field name="TEXT">Screen_Menu</field></block></value>
+                                      </block>
+                                    </statement>
+                                  </block>
+                                </statement>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+</xml>

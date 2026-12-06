@@ -1,0 +1,651 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="global_declaration" id="r_mine" x="520" y="20">
+    <field name="NAME">myOrders</field>
+    <value name="VALUE"><block type="lists_create_with" id="r_minel"><mutation items="0"></mutation></block></value>
+  </block>
+  <block type="global_declaration" id="r_all" x="520" y="80">
+    <field name="NAME">allOrders</field>
+    <value name="VALUE"><block type="lists_create_with" id="r_alll"><mutation items="0"></mutation></block></value>
+  </block>
+  <block type="global_declaration" id="r_avail" x="520" y="140">
+    <field name="NAME">availTemp</field>
+    <value name="VALUE"><block type="lists_create_with" id="r_availl"><mutation items="0"></mutation></block></value>
+  </block>
+  <block type="global_declaration" id="r_me" x="520" y="200">
+    <field name="NAME">myName</field>
+    <value name="VALUE"><block type="text" id="r_met"><field name="TEXT"></field></block></value>
+  </block>
+  <block type="global_declaration" id="r_mapg" x="520" y="260">
+    <field name="NAME">mapText</field>
+    <value name="VALUE"><block type="text" id="r_mapgt"><field name="TEXT"></field></block></value>
+  </block>
+
+  <block type="global_declaration" id="r_maplat" x="520" y="320">
+    <field name="NAME">mapLat</field>
+    <value name="VALUE"><block type="text" id="r_maplatt"><field name="TEXT">0</field></block></value>
+  </block>
+  <block type="global_declaration" id="r_maplng" x="520" y="380">
+    <field name="NAME">mapLng</field>
+    <value name="VALUE"><block type="text" id="r_maplngt"><field name="TEXT">0</field></block></value>
+  </block>
+  <block type="global_declaration" id="r_rlat" x="520" y="440">
+    <field name="NAME">riderLat</field>
+    <value name="VALUE"><block type="text" id="r_rlatt"><field name="TEXT">0</field></block></value>
+  </block>
+  <block type="global_declaration" id="r_rlng" x="520" y="500">
+    <field name="NAME">riderLng</field>
+    <value name="VALUE"><block type="text" id="r_rlngt"><field name="TEXT">0</field></block></value>
+  </block>
+  <block type="global_declaration" id="r_ready" x="520" y="560">
+    <field name="NAME">riderReady</field>
+    <value name="VALUE"><block type="text" id="r_readyt"><field name="TEXT">no</field></block></value>
+  </block>
+  <block type="global_declaration" id="r_prev" x="520" y="620">
+    <field name="NAME">prevReady</field>
+    <value name="VALUE"><block type="text" id="r_prevt"><field name="TEXT">no</field></block></value>
+  </block>
+
+  <block type="procedures_defnoreturn" id="r_showmap" x="780" y="20">
+    <mutation></mutation>
+    <field name="NAME">OpenCustomerMap</field>
+    <statement name="STACK">
+      <block type="controls_if" id="r_mapif">
+        <mutation else="1"></mutation>
+        <value name="IF0">
+          <block type="text_contains" id="r_hasgps">
+            <value name="TEXT"><block type="lexical_variable_get" id="r_maptxt"><mutation></mutation><field name="VAR">global mapText</field></block></value>
+            <value name="PIECE"><block type="text" id="r_gpst"><field name="TEXT">GPS:</field></block></value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="lexical_variable_set" id="r_setlat">
+            <mutation></mutation>
+            <field name="VAR">global mapLat</field>
+            <value name="VALUE">
+              <block type="lists_select_item" id="r_latitem">
+                <value name="LIST">
+                  <block type="text_split" id="r_latsplit">
+                    <field name="OP">SPLIT</field>
+                    <value name="TEXT">
+                      <block type="lists_select_item" id="r_coord">
+                        <value name="LIST">
+                          <block type="text_split" id="r_split">
+                            <field name="OP">SPLIT</field>
+                            <value name="TEXT"><block type="lexical_variable_get" id="r_maptxt2"><mutation></mutation><field name="VAR">global mapText</field></block></value>
+                            <value name="AT"><block type="text" id="r_at"><field name="TEXT">GPS:</field></block></value>
+                          </block>
+                        </value>
+                        <value name="NUM"><block type="math_number" id="r_two"><field name="NUM">2</field></block></value>
+                      </block>
+                    </value>
+                    <value name="AT"><block type="text" id="r_comma"><field name="TEXT">,</field></block></value>
+                  </block>
+                </value>
+                <value name="NUM"><block type="math_number" id="r_one"><field name="NUM">1</field></block></value>
+              </block>
+            </value>
+            <next>
+              <block type="lexical_variable_set" id="r_setlng">
+                <mutation></mutation>
+                <field name="VAR">global mapLng</field>
+                <value name="VALUE">
+                  <block type="lists_select_item" id="r_lngclean">
+                    <value name="LIST">
+                      <block type="text_split" id="r_lngsplit2">
+                        <field name="OP">SPLIT</field>
+                        <value name="TEXT">
+                          <block type="lists_select_item" id="r_lngitem">
+                            <value name="LIST">
+                              <block type="text_split" id="r_lngsplit">
+                                <field name="OP">SPLIT</field>
+                                <value name="TEXT">
+                                  <block type="lists_select_item" id="r_coord2">
+                                    <value name="LIST">
+                                      <block type="text_split" id="r_split2">
+                                        <field name="OP">SPLIT</field>
+                                        <value name="TEXT"><block type="lexical_variable_get" id="r_maptxt3"><mutation></mutation><field name="VAR">global mapText</field></block></value>
+                                        <value name="AT"><block type="text" id="r_at2"><field name="TEXT">GPS:</field></block></value>
+                                      </block>
+                                    </value>
+                                    <value name="NUM"><block type="math_number" id="r_two2"><field name="NUM">2</field></block></value>
+                                  </block>
+                                </value>
+                                <value name="AT"><block type="text" id="r_comma2"><field name="TEXT">,</field></block></value>
+                              </block>
+                            </value>
+                            <value name="NUM"><block type="math_number" id="r_twob"><field name="NUM">2</field></block></value>
+                          </block>
+                        </value>
+                        <value name="AT"><block type="text" id="r_bar"><field name="TEXT"> |</field></block></value>
+                      </block>
+                    </value>
+                    <value name="NUM"><block type="math_number" id="r_onec"><field name="NUM">1</field></block></value>
+                  </block>
+                </value>
+                <next>
+                  <block type="controls_if" id="r_routeif">
+                    <mutation else="1"></mutation>
+                    <value name="IF0">
+                      <block type="text_compare" id="r_isready">
+                        <field name="OP">EQUAL</field>
+                        <value name="TEXT1"><block type="lexical_variable_get" id="r_readyg"><mutation></mutation><field name="VAR">global riderReady</field></block></value>
+                        <value name="TEXT2"><block type="text" id="r_yest"><field name="TEXT">yes</field></block></value>
+                      </block>
+                    </value>
+                    <statement name="DO0">
+                      <block type="component_method" id="r_goto">
+                        <mutation component_type="WebViewer" method_name="GoToUrl" is_generic="false" instance_name="WebViewer1"></mutation>
+                        <field name="COMPONENT_SELECTOR" id="r_gotoc" decomposable="false">WebViewer1</field>
+                        <value name="ARG0">
+                          <block type="text_join" id="r_url">
+                            <mutation items="7"></mutation>
+                            <value name="ADD0"><block type="text" id="r_url0"><field name="TEXT">https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&amp;route=</field></block></value>
+                            <value name="ADD1"><block type="lexical_variable_get" id="r_rlatg"><mutation></mutation><field name="VAR">global riderLat</field></block></value>
+                            <value name="ADD2"><block type="text" id="r_c1"><field name="TEXT">,</field></block></value>
+                            <value name="ADD3"><block type="lexical_variable_get" id="r_rlngg"><mutation></mutation><field name="VAR">global riderLng</field></block></value>
+                            <value name="ADD4"><block type="text" id="r_semi"><field name="TEXT">;</field></block></value>
+                            <value name="ADD5"><block type="lexical_variable_get" id="r_latc"><mutation></mutation><field name="VAR">global mapLat</field></block></value>
+                            <value name="ADD6">
+                              <block type="text_join" id="r_end">
+                                <mutation items="2"></mutation>
+                                <value name="ADD0"><block type="text" id="r_c4"><field name="TEXT">,</field></block></value>
+                                <value name="ADD1"><block type="lexical_variable_get" id="r_lngc"><mutation></mutation><field name="VAR">global mapLng</field></block></value>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="component_set_get" id="r_maplbl">
+                            <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblMap"></mutation>
+                            <field name="COMPONENT_SELECTOR" id="r_maplblc" decomposable="false">lblMap</field>
+                            <field name="PROP" id="r_maplblp" decomposable="false">Text</field>
+                            <value name="VALUE"><block type="text" id="r_maplblt"><field name="TEXT">Route: you to the customer</field></block></value>
+                          </block>
+                        </next>
+                      </block>
+                    </statement>
+                    <statement name="ELSE">
+                      <block type="component_method" id="r_goto2">
+                        <mutation component_type="WebViewer" method_name="GoToUrl" is_generic="false" instance_name="WebViewer1"></mutation>
+                        <field name="COMPONENT_SELECTOR" id="r_goto2c" decomposable="false">WebViewer1</field>
+                        <value name="ARG0">
+                          <block type="text_join" id="r_url2">
+                            <mutation items="4"></mutation>
+                            <value name="ADD0"><block type="text" id="r_url20"><field name="TEXT">https://www.openstreetmap.org/?mlat=</field></block></value>
+                            <value name="ADD1"><block type="lexical_variable_get" id="r_latd"><mutation></mutation><field name="VAR">global mapLat</field></block></value>
+                            <value name="ADD2"><block type="text" id="r_c5"><field name="TEXT">&amp;mlon=</field></block></value>
+                            <value name="ADD3"><block type="lexical_variable_get" id="r_lngd"><mutation></mutation><field name="VAR">global mapLng</field></block></value>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="component_set_get" id="r_maplbl2">
+                            <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblMap"></mutation>
+                            <field name="COMPONENT_SELECTOR" id="r_maplbl2c" decomposable="false">lblMap</field>
+                            <field name="PROP" id="r_maplbl2p" decomposable="false">Text</field>
+                            <value name="VALUE"><block type="text" id="r_maplbl2t"><field name="TEXT">Customer pin. Waiting for your GPS to draw the route.</field></block></value>
+                          </block>
+                        </next>
+                      </block>
+                    </statement>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="component_set_get" id="r_nomap">
+            <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblMap"></mutation>
+            <field name="COMPONENT_SELECTOR" id="r_nomapc" decomposable="false">lblMap</field>
+            <field name="PROP" id="r_nomapp" decomposable="false">Text</field>
+            <value name="VALUE"><block type="text" id="r_nomapt"><field name="TEXT">No GPS on this order yet</field></block></value>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="r_init" inline="false" x="20" y="20">
+    <mutation component_type="Form" is_generic="false" instance_name="Screen_Rider" event_name="Initialize"></mutation>
+    <field name="COMPONENT_SELECTOR" id="r_initc" decomposable="false">Screen_Rider</field>
+    <statement name="DO">
+      <block type="lexical_variable_set" id="r_setme">
+        <mutation></mutation>
+        <field name="VAR">global myName</field>
+        <value name="VALUE">
+          <block type="component_method" id="r_gu">
+            <mutation component_type="TinyDB" method_name="GetValue" is_generic="false" instance_name="TinyDB1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="r_guc" decomposable="false">TinyDB1</field>
+            <value name="ARG0"><block type="text" id="r_gut"><field name="TEXT">username</field></block></value>
+            <value name="ARG1"><block type="text" id="r_gud"><field name="TEXT">rider</field></block></value>
+          </block>
+        </value>
+        <next>
+          <block type="component_set_get" id="r_wel">
+            <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblWelcome"></mutation>
+            <field name="COMPONENT_SELECTOR" id="r_welc" decomposable="false">lblWelcome</field>
+            <field name="PROP" id="r_welp" decomposable="false">Text</field>
+            <value name="VALUE">
+              <block type="text_join" id="r_wj">
+                <mutation items="2"></mutation>
+                <value name="ADD0"><block type="text" id="r_w1"><field name="TEXT">Rider: </field></block></value>
+                <value name="ADD1"><block type="lexical_variable_get" id="r_meg"><mutation></mutation><field name="VAR">global myName</field></block></value>
+              </block>
+            </value>
+            <next>
+              <block type="component_set_get" id="r_alblinit">
+                <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblAvail"></mutation>
+                <field name="COMPONENT_SELECTOR" id="r_alblinitc" decomposable="false">lblAvail</field>
+                <field name="PROP" id="r_alblinitp" decomposable="false">Text</field>
+                <value name="VALUE"><block type="text" id="r_alblinitt"><field name="TEXT">Orders come to you automatically</field></block></value>
+                <next>
+              <block type="component_method" id="r_save">
+                <mutation component_type="FirebaseDB" method_name="StoreValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+                <field name="COMPONENT_SELECTOR" id="r_savec" decomposable="false">FirebaseDB1</field>
+                <value name="ARG0"><block type="text" id="r_savet"><field name="TEXT">activeDriver</field></block></value>
+                <value name="ARG1"><block type="lexical_variable_get" id="r_savename"><mutation></mutation><field name="VAR">global myName</field></block></value>
+                <next>
+                  <block type="component_method" id="r_go">
+                    <mutation component_type="FirebaseDB" method_name="GetValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="r_goc" decomposable="false">FirebaseDB1</field>
+                    <value name="ARG0"><block type="text" id="r_gotag"><field name="TEXT">orderList</field></block></value>
+                    <value name="ARG1"><block type="lists_create_with" id="r_god"><mutation items="0"></mutation></block></value>
+                  </block>
+                </next>
+              </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="r_got" inline="false" x="20" y="280">
+    <mutation component_type="FirebaseDB" is_generic="false" instance_name="FirebaseDB1" event_name="GotValue"></mutation>
+    <field name="COMPONENT_SELECTOR" id="r_gotc" decomposable="false">FirebaseDB1</field>
+    <statement name="DO">
+      <block type="controls_if" id="r_gif">
+        <mutation elseif="1"></mutation>
+        <value name="IF0">
+          <block type="text_compare" id="r_gt">
+            <field name="OP">EQUAL</field>
+            <value name="TEXT1"><block type="lexical_variable_get" id="r_tag"><mutation></mutation><field name="VAR">tag</field></block></value>
+            <value name="TEXT2"><block type="text" id="r_tft"><field name="TEXT">orderList</field></block></value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="lexical_variable_set" id="r_setall">
+            <mutation></mutation>
+            <field name="VAR">global allOrders</field>
+            <value name="VALUE"><block type="lexical_variable_get" id="r_val"><mutation></mutation><field name="VAR">value</field></block></value>
+            <next>
+              <block type="lexical_variable_set" id="r_setmine">
+                <mutation></mutation>
+                <field name="VAR">global myOrders</field>
+                <value name="VALUE"><block type="lists_create_with" id="r_newmine"><mutation items="0"></mutation></block></value>
+                <next>
+                  <block type="controls_forEach" id="r_loop">
+                    <field name="VAR">ord</field>
+                    <value name="LIST"><block type="lexical_variable_get" id="r_allg"><mutation></mutation><field name="VAR">global allOrders</field></block></value>
+                    <statement name="DO">
+                      <block type="controls_if" id="r_mineif">
+                        <value name="IF0">
+                          <block type="text_contains" id="r_hasme">
+                            <value name="TEXT"><block type="lexical_variable_get" id="r_ord"><mutation></mutation><field name="VAR">ord</field></block></value>
+                            <value name="PIECE">
+                              <block type="text_join" id="r_mekey">
+                                <mutation items="2"></mutation>
+                                <value name="ADD0"><block type="text" id="r_rlab"><field name="TEXT">Rider: </field></block></value>
+                                <value name="ADD1"><block type="lexical_variable_get" id="r_meg2"><mutation></mutation><field name="VAR">global myName</field></block></value>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <statement name="DO0">
+                          <block type="lists_add_items" id="r_addmine">
+                            <mutation items="1"></mutation>
+                            <value name="LIST"><block type="lexical_variable_get" id="r_mineg"><mutation></mutation><field name="VAR">global myOrders</field></block></value>
+                            <value name="ITEM0"><block type="lexical_variable_get" id="r_ord2"><mutation></mutation><field name="VAR">ord</field></block></value>
+                          </block>
+                        </statement>
+                      </block>
+                    </statement>
+                    <next>
+                      <block type="component_set_get" id="r_so">
+                        <mutation component_type="ListView" set_or_get="set" property_name="Elements" is_generic="false" instance_name="lstOrders"></mutation>
+                        <field name="COMPONENT_SELECTOR" id="r_soc" decomposable="false">lstOrders</field>
+                        <field name="PROP" id="r_sop" decomposable="false">Elements</field>
+                        <value name="VALUE"><block type="lexical_variable_get" id="r_mineg2"><mutation></mutation><field name="VAR">global myOrders</field></block></value>
+                        <next>
+                          <block type="controls_if" id="r_none">
+                            <mutation else="1"></mutation>
+                            <value name="IF0">
+                              <block type="lists_is_empty" id="r_isempty">
+                                <value name="LIST"><block type="lexical_variable_get" id="r_mineg3"><mutation></mutation><field name="VAR">global myOrders</field></block></value>
+                              </block>
+                            </value>
+                            <statement name="DO0">
+                              <block type="component_set_get" id="r_noneel">
+                                <mutation component_type="ListView" set_or_get="set" property_name="ElementsFromString" is_generic="false" instance_name="lstOrders"></mutation>
+                                <field name="COMPONENT_SELECTOR" id="r_noneelc" decomposable="false">lstOrders</field>
+                                <field name="PROP" id="r_noneelp" decomposable="false">ElementsFromString</field>
+                                <value name="VALUE"><block type="text" id="r_nonet"><field name="TEXT">No orders yet. New customer orders are assigned to you automatically.</field></block></value>
+                              </block>
+                            </statement>
+                            <statement name="ELSE">
+                              <block type="lexical_variable_set" id="r_firstmap">
+                                <mutation></mutation>
+                                <field name="VAR">global mapText</field>
+                                <value name="VALUE">
+                                  <block type="lists_select_item" id="r_first">
+                                    <value name="LIST"><block type="lexical_variable_get" id="r_mineg4"><mutation></mutation><field name="VAR">global myOrders</field></block></value>
+                                    <value name="NUM"><block type="math_number" id="r_firstn"><field name="NUM">1</field></block></value>
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="procedures_callnoreturn" id="r_callmap">
+                                    <mutation name="OpenCustomerMap"></mutation>
+                                  </block>
+                                </next>
+                              </block>
+                            </statement>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+        <value name="IF1">
+          <block type="text_compare" id="r_gt2">
+            <field name="OP">EQUAL</field>
+            <value name="TEXT1"><block type="lexical_variable_get" id="r_tag2"><mutation></mutation><field name="VAR">tag</field></block></value>
+            <value name="TEXT2"><block type="text" id="r_avtag"><field name="TEXT">riders</field></block></value>
+          </block>
+        </value>
+        <statement name="DO1">
+          <block type="lexical_variable_set" id="r_setav">
+            <mutation></mutation>
+            <field name="VAR">global availTemp</field>
+            <value name="VALUE"><block type="lexical_variable_get" id="r_val2"><mutation></mutation><field name="VAR">value</field></block></value>
+            <next>
+              <block type="controls_if" id="r_hasmeav">
+                <mutation else="1"></mutation>
+                <value name="IF0">
+                  <block type="lists_is_in" id="r_isin">
+                    <value name="ITEM"><block type="lexical_variable_get" id="r_meg3"><mutation></mutation><field name="VAR">global myName</field></block></value>
+                    <value name="LIST"><block type="lexical_variable_get" id="r_avg"><mutation></mutation><field name="VAR">global availTemp</field></block></value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="component_method" id="r_load1">
+                    <mutation component_type="FirebaseDB" method_name="GetValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="r_load1c" decomposable="false">FirebaseDB1</field>
+                    <value name="ARG0"><block type="text" id="r_load1t"><field name="TEXT">orderList</field></block></value>
+                    <value name="ARG1"><block type="lists_create_with" id="r_load1d"><mutation items="0"></mutation></block></value>
+                  </block>
+                </statement>
+                <statement name="ELSE">
+                  <block type="lists_add_items" id="r_addav">
+                    <mutation items="1"></mutation>
+                    <value name="LIST"><block type="lexical_variable_get" id="r_avg2"><mutation></mutation><field name="VAR">global availTemp</field></block></value>
+                    <value name="ITEM0"><block type="lexical_variable_get" id="r_meg4"><mutation></mutation><field name="VAR">global myName</field></block></value>
+                    <next>
+                      <block type="component_method" id="r_saveav">
+                        <mutation component_type="FirebaseDB" method_name="StoreValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+                        <field name="COMPONENT_SELECTOR" id="r_saveavc" decomposable="false">FirebaseDB1</field>
+                        <value name="ARG0"><block type="text" id="r_saveavt"><field name="TEXT">riders</field></block></value>
+                        <value name="ARG1"><block type="lexical_variable_get" id="r_avg3"><mutation></mutation><field name="VAR">global availTemp</field></block></value>
+                        <next>
+                          <block type="component_set_get" id="r_albl2">
+                            <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblAvail"></mutation>
+                            <field name="COMPONENT_SELECTOR" id="r_albl2c" decomposable="false">lblAvail</field>
+                            <field name="PROP" id="r_albl2p" decomposable="false">Text</field>
+                            <value name="VALUE"><block type="text" id="r_alon2"><field name="TEXT">Orders come to you automatically</field></block></value>
+                            <next>
+                              <block type="component_method" id="r_load2">
+                                <mutation component_type="FirebaseDB" method_name="GetValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+                                <field name="COMPONENT_SELECTOR" id="r_load2c" decomposable="false">FirebaseDB1</field>
+                                <value name="ARG0"><block type="text" id="r_load2t"><field name="TEXT">orderList</field></block></value>
+                                <value name="ARG1"><block type="lists_create_with" id="r_load2d"><mutation items="0"></mutation></block></value>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="r_ref" inline="false" x="20" y="980">
+    <mutation component_type="Button" is_generic="false" instance_name="btnRefresh" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="r_refc" decomposable="false">btnRefresh</field>
+    <statement name="DO">
+      <block type="component_method" id="r_rg">
+        <mutation component_type="FirebaseDB" method_name="GetValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+        <field name="COMPONENT_SELECTOR" id="r_rgc" decomposable="false">FirebaseDB1</field>
+        <value name="ARG0"><block type="text" id="r_rgt"><field name="TEXT">orderList</field></block></value>
+        <value name="ARG1"><block type="lists_create_with" id="r_rgd"><mutation items="0"></mutation></block></value>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="r_upd" inline="false" x="20" y="1440">
+    <mutation component_type="Button" is_generic="false" instance_name="btnUpdate" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="r_updc" decomposable="false">btnUpdate</field>
+    <statement name="DO">
+      <block type="component_method" id="r_ua">
+        <mutation component_type="FirebaseDB" method_name="AppendValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+        <field name="COMPONENT_SELECTOR" id="r_uac" decomposable="false">FirebaseDB1</field>
+        <value name="ARG0"><block type="text" id="r_uat"><field name="TEXT">orderList</field></block></value>
+        <value name="ARG1">
+          <block type="text_join" id="r_uj">
+            <mutation items="3"></mutation>
+            <value name="ADD0">
+              <block type="component_set_get" id="r_usel">
+                <mutation component_type="ListView" set_or_get="get" property_name="Selection" is_generic="false" instance_name="lstOrders"></mutation>
+                <field name="COMPONENT_SELECTOR" id="r_uselc" decomposable="false">lstOrders</field>
+                <field name="PROP" id="r_uselp" decomposable="false">Selection</field>
+              </block>
+            </value>
+            <value name="ADD1"><block type="text" id="r_us"><field name="TEXT"> >> </field></block></value>
+            <value name="ADD2">
+              <block type="component_set_get" id="r_ust">
+                <mutation component_type="Spinner" set_or_get="get" property_name="Selection" is_generic="false" instance_name="spnStatus"></mutation>
+                <field name="COMPONENT_SELECTOR" id="r_ustc" decomposable="false">spnStatus</field>
+                <field name="PROP" id="r_ustp" decomposable="false">Selection</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="component_method" id="r_uok">
+            <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="r_uokc" decomposable="false">Notifier1</field>
+            <value name="ARG0"><block type="text" id="r_uokt"><field name="TEXT">Delivery status updated</field></block></value>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="r_call" inline="false" x="20" y="1700">
+    <mutation component_type="Button" is_generic="false" instance_name="btnCallCustomer" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="r_callc" decomposable="false">btnCallCustomer</field>
+    <statement name="DO">
+      <block type="component_set_get" id="r_ph">
+        <mutation component_type="PhoneCall" set_or_get="set" property_name="PhoneNumber" is_generic="false" instance_name="PhoneCall1"></mutation>
+        <field name="COMPONENT_SELECTOR" id="r_phc" decomposable="false">PhoneCall1</field>
+        <field name="PROP" id="r_php" decomposable="false">PhoneNumber</field>
+        <value name="VALUE"><block type="text" id="r_pht"><field name="TEXT">09170001111</field></block></value>
+        <next>
+          <block type="component_method" id="r_mk">
+            <mutation component_type="PhoneCall" method_name="MakePhoneCall" is_generic="false" instance_name="PhoneCall1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="r_mkc" decomposable="false">PhoneCall1</field>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="r_lo" inline="false" x="20" y="1860">
+    <mutation component_type="Button" is_generic="false" instance_name="btnLogout" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="r_loc" decomposable="false">btnLogout</field>
+    <statement name="DO">
+      <block type="controls_openAnotherScreen" id="r_loo">
+        <value name="SCREEN"><block type="text" id="r_loot"><field name="TEXT">Screen1</field></block></value>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="r_pick" inline="false" x="20" y="1980">
+    <mutation component_type="ListView" is_generic="false" instance_name="lstOrders" event_name="AfterPicking"></mutation>
+    <field name="COMPONENT_SELECTOR" id="r_pickc" decomposable="false">lstOrders</field>
+    <statement name="DO">
+      <block type="lexical_variable_set" id="r_pickmap">
+        <mutation></mutation>
+        <field name="VAR">global mapText</field>
+        <value name="VALUE">
+          <block type="component_set_get" id="r_sel">
+            <mutation component_type="ListView" set_or_get="get" property_name="Selection" is_generic="false" instance_name="lstOrders"></mutation>
+            <field name="COMPONENT_SELECTOR" id="r_selc" decomposable="false">lstOrders</field>
+            <field name="PROP" id="r_selp" decomposable="false">Selection</field>
+          </block>
+        </value>
+        <next>
+          <block type="procedures_callnoreturn" id="r_callmap2">
+            <mutation name="OpenCustomerMap"></mutation>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="r_riderloc" inline="false" x="20" y="2200">
+    <mutation component_type="LocationSensor" is_generic="false" instance_name="LocationSensor1" event_name="LocationChanged">
+      <arg name="latitude" type="number"></arg>
+      <arg name="longitude" type="number"></arg>
+      <arg name="altitude" type="number"></arg>
+      <arg name="speed" type="number"></arg>
+    </mutation>
+    <field name="COMPONENT_SELECTOR" id="r_riderlocc" decomposable="false">LocationSensor1</field>
+    <statement name="DO">
+      <block type="controls_if" id="r_locif">
+        <value name="IF0">
+          <block type="logic_negate" id="r_notzero">
+            <value name="BOOL">
+              <block type="logic_compare" id="r_latzero">
+                <field name="OP">EQ</field>
+                <value name="A">
+                  <block type="lexical_variable_get" id="r_evlat">
+                    <mutation><eventparam name="latitude"></eventparam></mutation>
+                    <field name="VAR">latitude</field>
+                  </block>
+                </value>
+                <value name="B"><block type="math_number" id="r_zero"><field name="NUM">0</field></block></value>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="lexical_variable_set" id="r_wasfirst">
+            <mutation></mutation>
+            <field name="VAR">global prevReady</field>
+            <value name="VALUE">
+              <block type="lexical_variable_get" id="r_readyold">
+                <mutation></mutation>
+                <field name="VAR">global riderReady</field>
+              </block>
+            </value>
+            <next>
+              <block type="lexical_variable_set" id="r_setrlat">
+                <mutation></mutation>
+                <field name="VAR">global riderLat</field>
+                <value name="VALUE">
+                  <block type="lexical_variable_get" id="r_evlat2">
+                    <mutation><eventparam name="latitude"></eventparam></mutation>
+                    <field name="VAR">latitude</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="lexical_variable_set" id="r_setrlng">
+                    <mutation></mutation>
+                    <field name="VAR">global riderLng</field>
+                    <value name="VALUE">
+                      <block type="lexical_variable_get" id="r_evlng">
+                        <mutation><eventparam name="longitude"></eventparam></mutation>
+                        <field name="VAR">longitude</field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="component_set_get" id="r_you">
+                        <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblRiderLoc"></mutation>
+                        <field name="COMPONENT_SELECTOR" id="r_youc" decomposable="false">lblRiderLoc</field>
+                        <field name="PROP" id="r_youp" decomposable="false">Text</field>
+                        <value name="VALUE">
+                          <block type="text_join" id="r_youj">
+                            <mutation items="4"></mutation>
+                            <value name="ADD0"><block type="text" id="r_you0"><field name="TEXT">You: </field></block></value>
+                            <value name="ADD1"><block type="lexical_variable_get" id="r_you1"><mutation></mutation><field name="VAR">global riderLat</field></block></value>
+                            <value name="ADD2"><block type="text" id="r_you2"><field name="TEXT">, </field></block></value>
+                            <value name="ADD3"><block type="lexical_variable_get" id="r_you3"><mutation></mutation><field name="VAR">global riderLng</field></block></value>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="lexical_variable_set" id="r_readyyes">
+                            <mutation></mutation>
+                            <field name="VAR">global riderReady</field>
+                            <value name="VALUE"><block type="text" id="r_yest2"><field name="TEXT">yes</field></block></value>
+                            <next>
+                              <block type="controls_if" id="r_firstroute">
+                                <value name="IF0">
+                                  <block type="logic_operation" id="r_andgps">
+                                    <field name="OP">AND</field>
+                                    <value name="A">
+                                      <block type="text_compare" id="r_wasno">
+                                        <field name="OP">EQUAL</field>
+                                        <value name="TEXT1"><block type="lexical_variable_get" id="r_wasg"><mutation></mutation><field name="VAR">global prevReady</field></block></value>
+                                        <value name="TEXT2"><block type="text" id="r_not"><field name="TEXT">no</field></block></value>
+                                      </block>
+                                    </value>
+                                    <value name="B">
+                                      <block type="text_contains" id="r_hasorder">
+                                        <value name="TEXT"><block type="lexical_variable_get" id="r_mapnow"><mutation></mutation><field name="VAR">global mapText</field></block></value>
+                                        <value name="PIECE"><block type="text" id="r_gpstag"><field name="TEXT">GPS:</field></block></value>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <statement name="DO0">
+                                  <block type="procedures_callnoreturn" id="r_drawroute">
+                                    <mutation name="OpenCustomerMap"></mutation>
+                                  </block>
+                                </statement>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+</xml>

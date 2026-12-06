@@ -1,0 +1,554 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="global_declaration" id="c_tot" x="20" y="20">
+    <field name="NAME">total</field>
+    <value name="VALUE"><block type="math_number" id="c_totn"><field name="NUM">0</field></block></value>
+  </block>
+  <block type="global_declaration" id="c_price" x="20" y="70">
+    <field name="NAME">priceText</field>
+    <value name="VALUE"><block type="text" id="c_pricet"><field name="TEXT">0</field></block></value>
+  </block>
+  <block type="global_declaration" id="c_items" x="20" y="120">
+    <field name="NAME">cartItems</field>
+    <value name="VALUE"><block type="lists_create_with" id="c_itemsl"><mutation items="0"></mutation></block></value>
+  </block>
+  <block type="global_declaration" id="c_pending" x="20" y="170">
+    <field name="NAME">pendingOrder</field>
+    <value name="VALUE"><block type="text" id="c_pendingt"><field name="TEXT"></field></block></value>
+  </block>
+  <block type="global_declaration" id="c_rider" x="20" y="220">
+    <field name="NAME">pickedRider</field>
+    <value name="VALUE"><block type="text" id="c_ridert"><field name="TEXT">Waiting for rider</field></block></value>
+  </block>
+  <block type="global_declaration" id="c_avail" x="20" y="270">
+    <field name="NAME">availList</field>
+    <value name="VALUE"><block type="lists_create_with" id="c_availl"><mutation items="0"></mutation></block></value>
+  </block>
+  <block type="global_declaration" id="c_lat" x="20" y="320">
+    <field name="NAME">gpsLat</field>
+    <value name="VALUE"><block type="text" id="c_latt"><field name="TEXT">0</field></block></value>
+  </block>
+  <block type="global_declaration" id="c_lng" x="20" y="370">
+    <field name="NAME">gpsLng</field>
+    <value name="VALUE"><block type="text" id="c_lngt"><field name="TEXT">0</field></block></value>
+  </block>
+  <block type="global_declaration" id="c_final" x="20" y="420">
+    <field name="NAME">finalOrder</field>
+    <value name="VALUE"><block type="text" id="c_finalt"><field name="TEXT"></field></block></value>
+  </block>
+  <block type="global_declaration" id="c_saved" x="20" y="470">
+    <field name="NAME">savedOrders</field>
+    <value name="VALUE"><block type="lists_create_with" id="c_savedl"><mutation items="0"></mutation></block></value>
+  </block>
+
+  <block type="procedures_defnoreturn" id="c_calc" x="480" y="20">
+    <mutation></mutation>
+    <field name="NAME">RecalcTotal</field>
+    <statement name="STACK">
+      <block type="lexical_variable_set" id="c_z">
+        <mutation></mutation>
+        <field name="VAR">global total</field>
+        <value name="VALUE"><block type="math_number" id="c_zn"><field name="NUM">0</field></block></value>
+        <next>
+          <block type="controls_forEach" id="c_loop">
+            <field name="VAR">cartItem</field>
+            <value name="LIST"><block type="lexical_variable_get" id="c_cil"><mutation></mutation><field name="VAR">global cartItems</field></block></value>
+            <statement name="DO">
+              <block type="controls_if" id="c_has">
+                <value name="IF0">
+                  <block type="text_contains" id="c_hasphp">
+                    <value name="TEXT"><block type="lexical_variable_get" id="c_ci"><mutation></mutation><field name="VAR">cartItem</field></block></value>
+                    <value name="PIECE"><block type="text" id="c_php"><field name="TEXT">PHP </field></block></value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="lexical_variable_set" id="c_setp">
+                    <mutation></mutation>
+                    <field name="VAR">global priceText</field>
+                    <value name="VALUE">
+                      <block type="lists_select_item" id="c_pitem">
+                        <value name="LIST">
+                          <block type="text_split" id="c_psplit">
+                            <field name="OP">SPLIT</field>
+                            <value name="TEXT"><block type="lexical_variable_get" id="c_ci2"><mutation></mutation><field name="VAR">cartItem</field></block></value>
+                            <value name="AT"><block type="text" id="c_pat"><field name="TEXT">PHP </field></block></value>
+                          </block>
+                        </value>
+                        <value name="NUM"><block type="math_number" id="c_pn"><field name="NUM">2</field></block></value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="lexical_variable_set" id="c_add">
+                        <mutation></mutation>
+                        <field name="VAR">global total</field>
+                        <value name="VALUE">
+                          <block type="math_add" id="c_addm">
+                            <mutation items="2"></mutation>
+                            <value name="NUM0"><block type="lexical_variable_get" id="c_old"><mutation></mutation><field name="VAR">global total</field></block></value>
+                            <value name="NUM1"><block type="lexical_variable_get" id="c_pt"><mutation></mutation><field name="VAR">global priceText</field></block></value>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+              </block>
+            </statement>
+            <next>
+              <block type="component_set_get" id="c_show">
+                <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblTotal"></mutation>
+                <field name="COMPONENT_SELECTOR" id="c_showc" decomposable="false">lblTotal</field>
+                <field name="PROP" id="c_showp" decomposable="false">Text</field>
+                <value name="VALUE">
+                  <block type="text_join" id="c_tj">
+                    <mutation items="2"></mutation>
+                    <value name="ADD0"><block type="text" id="c_tjp"><field name="TEXT">Total: PHP </field></block></value>
+                    <value name="ADD1"><block type="lexical_variable_get" id="c_tg"><mutation></mutation><field name="VAR">global total</field></block></value>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="c_init" inline="false" x="20" y="360">
+    <mutation component_type="Form" is_generic="false" instance_name="Screen_Cart" event_name="Initialize"></mutation>
+    <field name="COMPONENT_SELECTOR" id="c_initc" decomposable="false">Screen_Cart</field>
+    <statement name="DO">
+      <block type="lexical_variable_set" id="c_load">
+        <mutation></mutation>
+        <field name="VAR">global cartItems</field>
+        <value name="VALUE">
+          <block type="component_method" id="c_getcart">
+            <mutation component_type="TinyDB" method_name="GetValue" is_generic="false" instance_name="TinyDB1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="c_getcartc" decomposable="false">TinyDB1</field>
+            <value name="ARG0"><block type="text" id="c_getcartt"><field name="TEXT">cart</field></block></value>
+            <value name="ARG1"><block type="lists_create_with" id="c_getcartd"><mutation items="0"></mutation></block></value>
+          </block>
+        </value>
+        <next>
+          <block type="component_set_get" id="c_setlist">
+            <mutation component_type="ListView" set_or_get="set" property_name="Elements" is_generic="false" instance_name="lstCart"></mutation>
+            <field name="COMPONENT_SELECTOR" id="c_setlistc" decomposable="false">lstCart</field>
+            <field name="PROP" id="c_setlistp" decomposable="false">Elements</field>
+            <value name="VALUE"><block type="lexical_variable_get" id="c_cil2"><mutation></mutation><field name="VAR">global cartItems</field></block></value>
+            <next>
+              <block type="procedures_callnoreturn" id="c_callcalc">
+                <mutation name="RecalcTotal"></mutation>
+                <next>
+                  <block type="controls_if" id="c_emptyhint">
+                    <value name="IF0">
+                      <block type="lists_is_empty" id="c_isempty">
+                        <value name="LIST"><block type="lexical_variable_get" id="c_cil3"><mutation></mutation><field name="VAR">global cartItems</field></block></value>
+                      </block>
+                    </value>
+                    <statement name="DO0">
+                      <block type="component_method" id="c_hint">
+                        <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+                        <field name="COMPONENT_SELECTOR" id="c_hintc" decomposable="false">Notifier1</field>
+                        <value name="ARG0"><block type="text" id="c_hintt"><field name="TEXT">Cart is empty. Go to Menu, select food, tap Add to Cart.</field></block></value>
+                      </block>
+                    </statement>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="c_place" inline="false" x="20" y="620">
+    <mutation component_type="Button" is_generic="false" instance_name="btnPlaceOrder" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="c_placec" decomposable="false">btnPlaceOrder</field>
+    <statement name="DO">
+      <block type="lexical_variable_set" id="c_reload">
+        <mutation></mutation>
+        <field name="VAR">global cartItems</field>
+        <value name="VALUE">
+          <block type="component_method" id="c_cget">
+            <mutation component_type="TinyDB" method_name="GetValue" is_generic="false" instance_name="TinyDB1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="c_cgetc" decomposable="false">TinyDB1</field>
+            <value name="ARG0"><block type="text" id="c_cgett"><field name="TEXT">cart</field></block></value>
+            <value name="ARG1"><block type="lists_create_with" id="c_cgetd"><mutation items="0"></mutation></block></value>
+          </block>
+        </value>
+        <next>
+          <block type="controls_if" id="c_pif">
+            <mutation elseif="2" else="1"></mutation>
+            <value name="IF0">
+              <block type="lists_is_empty" id="c_cempty">
+                <value name="LIST"><block type="lexical_variable_get" id="c_cil4"><mutation></mutation><field name="VAR">global cartItems</field></block></value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="component_method" id="c_pfail">
+                <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+                <field name="COMPONENT_SELECTOR" id="c_pfailc" decomposable="false">Notifier1</field>
+                <value name="ARG0"><block type="text" id="c_pfailt"><field name="TEXT">Cart is empty. Add food from Menu first.</field></block></value>
+              </block>
+            </statement>
+            <value name="IF1">
+              <block type="text_isEmpty" id="c_aempty">
+                <value name="VALUE">
+                  <block type="component_set_get" id="c_addr">
+                    <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtAddress"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="c_addrc" decomposable="false">txtAddress</field>
+                    <field name="PROP" id="c_addrp" decomposable="false">Text</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO1">
+              <block type="component_method" id="c_afail">
+                <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+                <field name="COMPONENT_SELECTOR" id="c_afailc" decomposable="false">Notifier1</field>
+                <value name="ARG0"><block type="text" id="c_afailt"><field name="TEXT">Enter delivery address</field></block></value>
+              </block>
+            </statement>
+            <value name="IF2">
+              <block type="text_compare" id="c_nogps">
+                <field name="OP">EQUAL</field>
+                <value name="TEXT1"><block type="lexical_variable_get" id="c_lat0"><mutation></mutation><field name="VAR">global gpsLat</field></block></value>
+                <value name="TEXT2"><block type="text" id="c_lat0t"><field name="TEXT">0</field></block></value>
+              </block>
+            </value>
+            <statement name="DO2">
+              <block type="component_method" id="c_gpsfail">
+                <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+                <field name="COMPONENT_SELECTOR" id="c_gpsfailc" decomposable="false">Notifier1</field>
+                <value name="ARG0"><block type="text" id="c_gpsfailt"><field name="TEXT">Still finding your location. Wait a moment, then place the order again.</field></block></value>
+              </block>
+            </statement>
+            <statement name="ELSE">
+              <block type="procedures_callnoreturn" id="c_recalc2">
+                <mutation name="RecalcTotal"></mutation>
+                <next>
+                  <block type="lexical_variable_set" id="c_setpend">
+                    <mutation></mutation>
+                    <field name="VAR">global pendingOrder</field>
+                    <value name="VALUE">
+                      <block type="text_join" id="c_oval">
+                        <mutation items="8"></mutation>
+                        <value name="ADD0">
+                          <block type="component_method" id="c_ou2">
+                            <mutation component_type="TinyDB" method_name="GetValue" is_generic="false" instance_name="TinyDB1"></mutation>
+                            <field name="COMPONENT_SELECTOR" id="c_ou2c" decomposable="false">TinyDB1</field>
+                            <value name="ARG0"><block type="text" id="c_ou2t"><field name="TEXT">username</field></block></value>
+                            <value name="ARG1"><block type="text" id="c_ou2d"><field name="TEXT">user</field></block></value>
+                          </block>
+                        </value>
+                        <value name="ADD1"><block type="text" id="c_s1"><field name="TEXT"> | </field></block></value>
+                        <value name="ADD2">
+                          <block type="component_set_get" id="c_oaddr">
+                            <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtAddress"></mutation>
+                            <field name="COMPONENT_SELECTOR" id="c_oaddrc" decomposable="false">txtAddress</field>
+                            <field name="PROP" id="c_oaddrp" decomposable="false">Text</field>
+                          </block>
+                        </value>
+                        <value name="ADD3"><block type="text" id="c_s2"><field name="TEXT"> | PHP </field></block></value>
+                        <value name="ADD4"><block type="lexical_variable_get" id="c_otot"><mutation></mutation><field name="VAR">global total</field></block></value>
+                        <value name="ADD5"><block type="text" id="c_s3"><field name="TEXT"> | Pending | COD | GPS:</field></block></value>
+                        <value name="ADD6"><block type="lexical_variable_get" id="c_latg"><mutation></mutation><field name="VAR">global gpsLat</field></block></value>
+                        <value name="ADD7">
+                          <block type="text_join" id="c_lngj">
+                            <mutation items="2"></mutation>
+                            <value name="ADD0"><block type="text" id="c_comma"><field name="TEXT">,</field></block></value>
+                            <value name="ADD1"><block type="lexical_variable_get" id="c_lngg"><mutation></mutation><field name="VAR">global gpsLng</field></block></value>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="component_method" id="c_getriders">
+                        <mutation component_type="FirebaseDB" method_name="GetValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+                        <field name="COMPONENT_SELECTOR" id="c_getridersc" decomposable="false">FirebaseDB1</field>
+                        <value name="ARG0"><block type="text" id="c_getriderst"><field name="TEXT">activeDriver</field></block></value>
+                        <value name="ARG1"><block type="text" id="c_getridersd"><field name="TEXT"></field></block></value>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </statement>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="c_got" inline="false" x="20" y="1100">
+    <mutation component_type="FirebaseDB" is_generic="false" instance_name="FirebaseDB1" event_name="GotValue"></mutation>
+    <field name="COMPONENT_SELECTOR" id="c_gotc" decomposable="false">FirebaseDB1</field>
+    <statement name="DO">
+      <block type="controls_if" id="c_gif">
+        <mutation elseif="1"></mutation>
+        <value name="IF0">
+          <block type="text_compare" id="c_gtag">
+            <field name="OP">EQUAL</field>
+            <value name="TEXT1"><block type="lexical_variable_get" id="c_tag"><mutation></mutation><field name="VAR">tag</field></block></value>
+            <value name="TEXT2"><block type="text" id="c_tagt"><field name="TEXT">activeDriver</field></block></value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="controls_if" id="c_pickif">
+                <mutation else="1"></mutation>
+                <value name="IF0">
+                  <block type="logic_negate" id="c_notempty">
+                    <value name="BOOL">
+                      <block type="logic_operation" id="c_baddriver">
+                        <field name="OP">OR</field>
+                        <value name="A">
+                          <block type="text_isEmpty" id="c_drvempty">
+                            <value name="VALUE"><block type="lexical_variable_get" id="c_valtxt"><mutation></mutation><field name="VAR">value</field></block></value>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="text_compare" id="c_isnull">
+                            <field name="OP">EQUAL</field>
+                            <value name="TEXT1"><block type="lexical_variable_get" id="c_valtxt2"><mutation></mutation><field name="VAR">value</field></block></value>
+                            <value name="TEXT2"><block type="text" id="c_nullt"><field name="TEXT">null</field></block></value>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="lexical_variable_set" id="c_setrider">
+                    <mutation></mutation>
+                    <field name="VAR">global pickedRider</field>
+                    <value name="VALUE"><block type="lexical_variable_get" id="c_valok"><mutation></mutation><field name="VAR">value</field></block></value>
+                    <next>
+                  <block type="lexical_variable_set" id="c_setfinal">
+                    <mutation></mutation>
+                    <field name="VAR">global finalOrder</field>
+                    <value name="VALUE">
+                      <block type="text_join" id="c_finalj">
+                        <mutation items="3"></mutation>
+                        <value name="ADD0"><block type="lexical_variable_get" id="c_po"><mutation></mutation><field name="VAR">global pendingOrder</field></block></value>
+                        <value name="ADD1"><block type="text" id="c_rlabel"><field name="TEXT"> | Rider: </field></block></value>
+                        <value name="ADD2"><block type="lexical_variable_get" id="c_pr"><mutation></mutation><field name="VAR">global pickedRider</field></block></value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="component_method" id="c_getorders">
+                        <mutation component_type="FirebaseDB" method_name="GetValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+                        <field name="COMPONENT_SELECTOR" id="c_getordersc" decomposable="false">FirebaseDB1</field>
+                        <value name="ARG0"><block type="text" id="c_getorderst"><field name="TEXT">orderList</field></block></value>
+                        <value name="ARG1"><block type="lists_create_with" id="c_getordersd"><mutation items="0"></mutation></block></value>
+                      </block>
+                    </next>
+                  </block>
+                    </next>
+                  </block>
+                </statement>
+                <statement name="ELSE">
+                  <block type="component_method" id="c_nodrv">
+                    <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="c_nodrvc" decomposable="false">Notifier1</field>
+                    <value name="ARG0"><block type="text" id="c_nodrvt"><field name="TEXT">No driver is active. Open the Rider account once, then place the order again.</field></block></value>
+                  </block>
+                </statement>
+              </block>
+        </statement>
+        <value name="IF1">
+          <block type="text_compare" id="c_otag">
+            <field name="OP">EQUAL</field>
+            <value name="TEXT1"><block type="lexical_variable_get" id="c_otag1"><mutation></mutation><field name="VAR">tag</field></block></value>
+            <value name="TEXT2"><block type="text" id="c_otag2"><field name="TEXT">orderList</field></block></value>
+          </block>
+        </value>
+        <statement name="DO1">
+          <block type="lexical_variable_set" id="c_newsaved">
+            <mutation></mutation>
+            <field name="VAR">global savedOrders</field>
+            <value name="VALUE"><block type="lists_create_with" id="c_newsavedl"><mutation items="0"></mutation></block></value>
+            <next>
+              <block type="controls_if" id="c_islist">
+                <value name="IF0">
+                  <block type="lists_is_list" id="c_isl">
+                    <value name="ITEM"><block type="lexical_variable_get" id="c_ordval"><mutation></mutation><field name="VAR">value</field></block></value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="controls_forEach" id="c_copy">
+                    <field name="VAR">oldOrder</field>
+                    <value name="LIST"><block type="lexical_variable_get" id="c_ordval2"><mutation></mutation><field name="VAR">value</field></block></value>
+                    <statement name="DO">
+                      <block type="lists_add_items" id="c_copyadd">
+                        <mutation items="1"></mutation>
+                        <value name="LIST"><block type="lexical_variable_get" id="c_savedg"><mutation></mutation><field name="VAR">global savedOrders</field></block></value>
+                        <value name="ITEM0"><block type="lexical_variable_get" id="c_oldord"><mutation></mutation><field name="VAR">oldOrder</field></block></value>
+                      </block>
+                    </statement>
+                  </block>
+                </statement>
+                <next>
+                  <block type="lists_add_items" id="c_addnew">
+                    <mutation items="1"></mutation>
+                    <value name="LIST"><block type="lexical_variable_get" id="c_savedg2"><mutation></mutation><field name="VAR">global savedOrders</field></block></value>
+                    <value name="ITEM0"><block type="lexical_variable_get" id="c_finalg"><mutation></mutation><field name="VAR">global finalOrder</field></block></value>
+                    <next>
+                      <block type="component_method" id="c_storeorders">
+                        <mutation component_type="FirebaseDB" method_name="StoreValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+                        <field name="COMPONENT_SELECTOR" id="c_storeordersc" decomposable="false">FirebaseDB1</field>
+                        <value name="ARG0"><block type="text" id="c_storeorderst"><field name="TEXT">orderList</field></block></value>
+                        <value name="ARG1"><block type="lexical_variable_get" id="c_savedg3"><mutation></mutation><field name="VAR">global savedOrders</field></block></value>
+                        <next>
+                          <block type="component_method" id="c_clear">
+                            <mutation component_type="TinyDB" method_name="StoreValue" is_generic="false" instance_name="TinyDB1"></mutation>
+                            <field name="COMPONENT_SELECTOR" id="c_clearc" decomposable="false">TinyDB1</field>
+                            <value name="ARG0"><block type="text" id="c_cleart"><field name="TEXT">cart</field></block></value>
+                            <value name="ARG1"><block type="lists_create_with" id="c_clearl"><mutation items="0"></mutation></block></value>
+                            <next>
+                              <block type="component_method" id="c_ok">
+                                <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+                                <field name="COMPONENT_SELECTOR" id="c_okc" decomposable="false">Notifier1</field>
+                                <value name="ARG0">
+                                  <block type="text_join" id="c_okj">
+                                    <mutation items="2"></mutation>
+                                    <value name="ADD0"><block type="text" id="c_okt"><field name="TEXT">Order placed! Assigned rider: </field></block></value>
+                                    <value name="ADD1"><block type="lexical_variable_get" id="c_okr"><mutation></mutation><field name="VAR">global pickedRider</field></block></value>
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="controls_openAnotherScreen" id="c_go">
+                                    <value name="SCREEN"><block type="text" id="c_goscreen"><field name="TEXT">Screen_Orders</field></block></value>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="c_clearbtn" inline="false" x="20" y="1680">
+    <mutation component_type="Button" is_generic="false" instance_name="btnClearCart" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="c_clearbtnc" decomposable="false">btnClearCart</field>
+    <statement name="DO">
+      <block type="component_method" id="c_clr">
+        <mutation component_type="TinyDB" method_name="StoreValue" is_generic="false" instance_name="TinyDB1"></mutation>
+        <field name="COMPONENT_SELECTOR" id="c_clrc" decomposable="false">TinyDB1</field>
+        <value name="ARG0"><block type="text" id="c_clrt"><field name="TEXT">cart</field></block></value>
+        <value name="ARG1"><block type="lists_create_with" id="c_clrl"><mutation items="0"></mutation></block></value>
+        <next>
+          <block type="lexical_variable_set" id="c_clrg">
+            <mutation></mutation>
+            <field name="VAR">global cartItems</field>
+            <value name="VALUE"><block type="lists_create_with" id="c_clrgl"><mutation items="0"></mutation></block></value>
+            <next>
+              <block type="component_set_get" id="c_clrlst">
+                <mutation component_type="ListView" set_or_get="set" property_name="Elements" is_generic="false" instance_name="lstCart"></mutation>
+                <field name="COMPONENT_SELECTOR" id="c_clrlstc" decomposable="false">lstCart</field>
+                <field name="PROP" id="c_clrlstp" decomposable="false">Elements</field>
+                <value name="VALUE"><block type="lists_create_with" id="c_clrlstl"><mutation items="0"></mutation></block></value>
+                <next>
+                  <block type="component_set_get" id="c_clrtot">
+                    <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblTotal"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="c_clrtotc" decomposable="false">lblTotal</field>
+                    <field name="PROP" id="c_clrtotp" decomposable="false">Text</field>
+                    <value name="VALUE"><block type="text" id="c_clrtott"><field name="TEXT">Total: PHP 0</field></block></value>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="c_back" inline="false" x="20" y="1960">
+    <mutation component_type="Button" is_generic="false" instance_name="btnBackMenu" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="c_backc" decomposable="false">btnBackMenu</field>
+    <statement name="DO">
+      <block type="controls_openAnotherScreen" id="c_bo">
+        <value name="SCREEN"><block type="text" id="c_bot"><field name="TEXT">Screen_Menu</field></block></value>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="c_loc" inline="false" x="20" y="2140">
+    <mutation component_type="LocationSensor" is_generic="false" instance_name="LocationSensor1" event_name="LocationChanged">
+      <arg name="latitude" type="number"></arg>
+      <arg name="longitude" type="number"></arg>
+      <arg name="altitude" type="number"></arg>
+      <arg name="speed" type="number"></arg>
+    </mutation>
+    <field name="COMPONENT_SELECTOR" id="c_locc" decomposable="false">LocationSensor1</field>
+    <statement name="DO">
+      <block type="controls_if" id="c_locif">
+        <value name="IF0">
+          <block type="logic_negate" id="c_notzero">
+            <value name="BOOL">
+              <block type="logic_compare" id="c_latzero">
+                <field name="OP">EQ</field>
+                <value name="A">
+                  <block type="lexical_variable_get" id="c_evlat">
+                    <mutation><eventparam name="latitude"></eventparam></mutation>
+                    <field name="VAR">latitude</field>
+                  </block>
+                </value>
+                <value name="B"><block type="math_number" id="c_zero"><field name="NUM">0</field></block></value>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="lexical_variable_set" id="c_setlat">
+            <mutation></mutation>
+            <field name="VAR">global gpsLat</field>
+            <value name="VALUE">
+              <block type="lexical_variable_get" id="c_evlat2">
+                <mutation><eventparam name="latitude"></eventparam></mutation>
+                <field name="VAR">latitude</field>
+              </block>
+            </value>
+            <next>
+              <block type="lexical_variable_set" id="c_setlng">
+                <mutation></mutation>
+                <field name="VAR">global gpsLng</field>
+                <value name="VALUE">
+                  <block type="lexical_variable_get" id="c_evlng">
+                    <mutation><eventparam name="longitude"></eventparam></mutation>
+                    <field name="VAR">longitude</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="component_set_get" id="c_gpslbl">
+                    <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblGps"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="c_gpslblc" decomposable="false">lblGps</field>
+                    <field name="PROP" id="c_gpslblp" decomposable="false">Text</field>
+                    <value name="VALUE">
+                      <block type="text_join" id="c_gpsj">
+                        <mutation items="4"></mutation>
+                        <value name="ADD0"><block type="text" id="c_gpsj0"><field name="TEXT">Your location: </field></block></value>
+                        <value name="ADD1"><block type="lexical_variable_get" id="c_gpsj1"><mutation></mutation><field name="VAR">global gpsLat</field></block></value>
+                        <value name="ADD2"><block type="text" id="c_gpsj2"><field name="TEXT">, </field></block></value>
+                        <value name="ADD3"><block type="lexical_variable_get" id="c_gpsj3"><mutation></mutation><field name="VAR">global gpsLng</field></block></value>
+                      </block>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+</xml>

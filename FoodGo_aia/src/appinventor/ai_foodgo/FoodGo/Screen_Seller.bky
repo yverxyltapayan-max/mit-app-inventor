@@ -1,0 +1,382 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="global_declaration" id="s_temp" x="520" y="20">
+    <field name="NAME">menuTemp</field>
+    <value name="VALUE"><block type="lists_create_with" id="s_templ"><mutation items="0"></mutation></block></value>
+  </block>
+  <block type="global_declaration" id="s_pics" x="520" y="80">
+    <field name="NAME">picsTemp</field>
+    <value name="VALUE"><block type="lists_create_with" id="s_picsl"><mutation items="0"></mutation></block></value>
+  </block>
+
+  <block type="component_event" id="s_init" inline="false" x="20" y="20">
+    <mutation component_type="Form" is_generic="false" instance_name="Screen_Seller" event_name="Initialize"></mutation>
+    <field name="COMPONENT_SELECTOR" id="s_initc" decomposable="false">Screen_Seller</field>
+    <statement name="DO">
+      <block type="component_set_get" id="s_wel">
+        <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblWelcome"></mutation>
+        <field name="COMPONENT_SELECTOR" id="s_welc" decomposable="false">lblWelcome</field>
+        <field name="PROP" id="s_welp" decomposable="false">Text</field>
+        <value name="VALUE">
+          <block type="text_join" id="s_wj">
+            <mutation items="2"></mutation>
+            <value name="ADD0"><block type="text" id="s_w1"><field name="TEXT">Seller: </field></block></value>
+            <value name="ADD1">
+              <block type="component_method" id="s_gu">
+                <mutation component_type="TinyDB" method_name="GetValue" is_generic="false" instance_name="TinyDB1"></mutation>
+                <field name="COMPONENT_SELECTOR" id="s_guc" decomposable="false">TinyDB1</field>
+                <value name="ARG0"><block type="text" id="s_gut"><field name="TEXT">username</field></block></value>
+                <value name="ARG1"><block type="text" id="s_gud"><field name="TEXT">seller</field></block></value>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="component_method" id="s_gf">
+            <mutation component_type="FirebaseDB" method_name="GetValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="s_gfc" decomposable="false">FirebaseDB1</field>
+            <value name="ARG0"><block type="text" id="s_gft"><field name="TEXT">foods</field></block></value>
+            <value name="ARG1"><block type="lists_create_with" id="s_gfd"><mutation items="0"></mutation></block></value>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="s_got" inline="false" x="20" y="240">
+    <mutation component_type="FirebaseDB" is_generic="false" instance_name="FirebaseDB1" event_name="GotValue"></mutation>
+    <field name="COMPONENT_SELECTOR" id="s_gotc" decomposable="false">FirebaseDB1</field>
+    <statement name="DO">
+      <block type="controls_if" id="s_gif">
+        <mutation elseif="2"></mutation>
+        <value name="IF0">
+          <block type="text_compare" id="s_tf">
+            <field name="OP">EQUAL</field>
+            <value name="TEXT1"><block type="lexical_variable_get" id="s_tag"><mutation></mutation><field name="VAR">tag</field></block></value>
+            <value name="TEXT2"><block type="text" id="s_tft"><field name="TEXT">foods</field></block></value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="component_set_get" id="s_sm">
+            <mutation component_type="ListView" set_or_get="set" property_name="Elements" is_generic="false" instance_name="lstMenu"></mutation>
+            <field name="COMPONENT_SELECTOR" id="s_smc" decomposable="false">lstMenu</field>
+            <field name="PROP" id="s_smp" decomposable="false">Elements</field>
+            <value name="VALUE"><block type="lexical_variable_get" id="s_val"><mutation></mutation><field name="VAR">value</field></block></value>
+            <next>
+              <block type="lexical_variable_set" id="s_settemp">
+                <mutation></mutation>
+                <field name="VAR">global menuTemp</field>
+                <value name="VALUE"><block type="lexical_variable_get" id="s_val2"><mutation></mutation><field name="VAR">value</field></block></value>
+                <next>
+                  <block type="component_method" id="s_gpics">
+                    <mutation component_type="FirebaseDB" method_name="GetValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="s_gpicsc" decomposable="false">FirebaseDB1</field>
+                    <value name="ARG0"><block type="text" id="s_gpicst"><field name="TEXT">foodPics</field></block></value>
+                    <value name="ARG1"><block type="lists_create_with" id="s_gpicsd"><mutation items="0"></mutation></block></value>
+                    <next>
+                      <block type="component_method" id="s_go">
+                        <mutation component_type="FirebaseDB" method_name="GetValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+                        <field name="COMPONENT_SELECTOR" id="s_goc" decomposable="false">FirebaseDB1</field>
+                        <value name="ARG0"><block type="text" id="s_got"><field name="TEXT">orderList</field></block></value>
+                        <value name="ARG1"><block type="lists_create_with" id="s_god"><mutation items="0"></mutation></block></value>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+        <value name="IF1">
+          <block type="text_compare" id="s_tpic">
+            <field name="OP">EQUAL</field>
+            <value name="TEXT1"><block type="lexical_variable_get" id="s_tagp"><mutation></mutation><field name="VAR">tag</field></block></value>
+            <value name="TEXT2"><block type="text" id="s_tpict"><field name="TEXT">foodPics</field></block></value>
+          </block>
+        </value>
+        <statement name="DO1">
+          <block type="lexical_variable_set" id="s_setpics">
+            <mutation></mutation>
+            <field name="VAR">global picsTemp</field>
+            <value name="VALUE"><block type="lexical_variable_get" id="s_valp"><mutation></mutation><field name="VAR">value</field></block></value>
+          </block>
+        </statement>
+        <value name="IF2">
+          <block type="text_compare" id="s_to">
+            <field name="OP">EQUAL</field>
+            <value name="TEXT1"><block type="lexical_variable_get" id="s_tag2"><mutation></mutation><field name="VAR">tag</field></block></value>
+            <value name="TEXT2"><block type="text" id="s_tot"><field name="TEXT">orderList</field></block></value>
+          </block>
+        </value>
+        <statement name="DO2">
+          <block type="component_set_get" id="s_so">
+            <mutation component_type="ListView" set_or_get="set" property_name="Elements" is_generic="false" instance_name="lstOrders"></mutation>
+            <field name="COMPONENT_SELECTOR" id="s_soc" decomposable="false">lstOrders</field>
+            <field name="PROP" id="s_sop" decomposable="false">Elements</field>
+            <value name="VALUE"><block type="lexical_variable_get" id="s_val3"><mutation></mutation><field name="VAR">value</field></block></value>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="s_pick" inline="false" x="20" y="620">
+    <mutation component_type="Button" is_generic="false" instance_name="btnPickImage" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="s_pickc" decomposable="false">btnPickImage</field>
+    <statement name="DO">
+      <block type="component_method" id="s_openpick">
+        <mutation component_type="ImagePicker" method_name="Open" is_generic="false" instance_name="ImagePicker1"></mutation>
+        <field name="COMPONENT_SELECTOR" id="s_openpickc" decomposable="false">ImagePicker1</field>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="s_afterpick" inline="false" x="20" y="720">
+    <mutation component_type="ImagePicker" is_generic="false" instance_name="ImagePicker1" event_name="AfterPicking"></mutation>
+    <field name="COMPONENT_SELECTOR" id="s_afterpickc" decomposable="false">ImagePicker1</field>
+    <statement name="DO">
+      <block type="component_set_get" id="s_prev">
+        <mutation component_type="Image" set_or_get="set" property_name="Picture" is_generic="false" instance_name="imgPreview"></mutation>
+        <field name="COMPONENT_SELECTOR" id="s_prevc" decomposable="false">imgPreview</field>
+        <field name="PROP" id="s_prevp" decomposable="false">Picture</field>
+        <value name="VALUE">
+          <block type="component_set_get" id="s_isel">
+            <mutation component_type="ImagePicker" set_or_get="get" property_name="Selection" is_generic="false" instance_name="ImagePicker1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="s_iselc" decomposable="false">ImagePicker1</field>
+            <field name="PROP" id="s_iselp" decomposable="false">Selection</field>
+          </block>
+        </value>
+        <next>
+          <block type="component_method" id="s_tip">
+            <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="s_tipc" decomposable="false">Notifier1</field>
+            <value name="ARG0"><block type="text" id="s_tipt"><field name="TEXT">Preview set. Paste a public image link below so customers can see this dish.</field></block></value>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="s_sample" inline="false" x="20" y="900">
+    <mutation component_type="Button" is_generic="false" instance_name="btnSample" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="s_samplec" decomposable="false">btnSample</field>
+    <statement name="DO">
+      <block type="component_set_get" id="s_seturl">
+        <mutation component_type="TextBox" set_or_get="set" property_name="Text" is_generic="false" instance_name="txtImageUrl"></mutation>
+        <field name="COMPONENT_SELECTOR" id="s_seturlc" decomposable="false">txtImageUrl</field>
+        <field name="PROP" id="s_seturlp" decomposable="false">Text</field>
+        <value name="VALUE"><block type="text" id="s_sampleu"><field name="TEXT">https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800</field></block></value>
+        <next>
+          <block type="component_set_get" id="s_setprev">
+            <mutation component_type="Image" set_or_get="set" property_name="Picture" is_generic="false" instance_name="imgPreview"></mutation>
+            <field name="COMPONENT_SELECTOR" id="s_setprevc" decomposable="false">imgPreview</field>
+            <field name="PROP" id="s_setprevp" decomposable="false">Picture</field>
+            <value name="VALUE"><block type="text" id="s_sampleu2"><field name="TEXT">https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800</field></block></value>
+            <next>
+              <block type="component_method" id="s_sampleok">
+                <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+                <field name="COMPONENT_SELECTOR" id="s_sampleokc" decomposable="false">Notifier1</field>
+                <value name="ARG0"><block type="text" id="s_sampleokt"><field name="TEXT">Sample burger photo ready</field></block></value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="s_add" inline="false" x="20" y="1120">
+    <mutation component_type="Button" is_generic="false" instance_name="btnAddFood" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="s_addc" decomposable="false">btnAddFood</field>
+    <statement name="DO">
+      <block type="controls_if" id="s_aif">
+        <mutation elseif="1" else="1"></mutation>
+        <value name="IF0">
+          <block type="logic_operation" id="s_aor">
+            <field name="OP">OR</field>
+            <value name="A">
+              <block type="text_isEmpty" id="s_ae1">
+                <value name="VALUE">
+                  <block type="component_set_get" id="s_an">
+                    <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtFoodName"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="s_anc" decomposable="false">txtFoodName</field>
+                    <field name="PROP" id="s_anp" decomposable="false">Text</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <value name="B">
+              <block type="text_isEmpty" id="s_ae2">
+                <value name="VALUE">
+                  <block type="component_set_get" id="s_ap">
+                    <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtFoodPrice"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="s_apc" decomposable="false">txtFoodPrice</field>
+                    <field name="PROP" id="s_app" decomposable="false">Text</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="component_method" id="s_afail">
+            <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="s_afailc" decomposable="false">Notifier1</field>
+            <value name="ARG0"><block type="text" id="s_afailt"><field name="TEXT">Enter food name and price</field></block></value>
+          </block>
+        </statement>
+        <value name="IF1">
+          <block type="text_isEmpty" id="s_nourl">
+            <value name="VALUE">
+              <block type="component_set_get" id="s_urlget">
+                <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtImageUrl"></mutation>
+                <field name="COMPONENT_SELECTOR" id="s_urlgetc" decomposable="false">txtImageUrl</field>
+                <field name="PROP" id="s_urlgetp" decomposable="false">Text</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO1">
+          <block type="component_method" id="s_urlfail">
+            <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="s_urlfailc" decomposable="false">Notifier1</field>
+            <value name="ARG0"><block type="text" id="s_urlfailt"><field name="TEXT">Add a photo link (or tap Use Sample Food Photo)</field></block></value>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="lists_add_items" id="s_ladd">
+            <mutation items="1"></mutation>
+            <value name="LIST"><block type="lexical_variable_get" id="s_mt"><mutation></mutation><field name="VAR">global menuTemp</field></block></value>
+            <value name="ITEM0">
+              <block type="text_join" id="s_fj">
+                <mutation items="3"></mutation>
+                <value name="ADD0">
+                  <block type="component_set_get" id="s_fn">
+                    <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtFoodName"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="s_fnc" decomposable="false">txtFoodName</field>
+                    <field name="PROP" id="s_fnp" decomposable="false">Text</field>
+                  </block>
+                </value>
+                <value name="ADD1"><block type="text" id="s_fs"><field name="TEXT"> - PHP </field></block></value>
+                <value name="ADD2">
+                  <block type="component_set_get" id="s_fp">
+                    <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtFoodPrice"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="s_fpc" decomposable="false">txtFoodPrice</field>
+                    <field name="PROP" id="s_fpp" decomposable="false">Text</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="lists_add_items" id="s_padd">
+                <mutation items="1"></mutation>
+                <value name="LIST"><block type="lexical_variable_get" id="s_pt"><mutation></mutation><field name="VAR">global picsTemp</field></block></value>
+                <value name="ITEM0">
+                  <block type="component_set_get" id="s_pu">
+                    <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtImageUrl"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="s_puc" decomposable="false">txtImageUrl</field>
+                    <field name="PROP" id="s_pup" decomposable="false">Text</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="component_method" id="s_save">
+                    <mutation component_type="FirebaseDB" method_name="StoreValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="s_savec" decomposable="false">FirebaseDB1</field>
+                    <value name="ARG0"><block type="text" id="s_savet"><field name="TEXT">foods</field></block></value>
+                    <value name="ARG1"><block type="lexical_variable_get" id="s_mt2"><mutation></mutation><field name="VAR">global menuTemp</field></block></value>
+                    <next>
+                      <block type="component_method" id="s_savep">
+                        <mutation component_type="FirebaseDB" method_name="StoreValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+                        <field name="COMPONENT_SELECTOR" id="s_savepc" decomposable="false">FirebaseDB1</field>
+                        <value name="ARG0"><block type="text" id="s_savept"><field name="TEXT">foodPics</field></block></value>
+                        <value name="ARG1"><block type="lexical_variable_get" id="s_pt2"><mutation></mutation><field name="VAR">global picsTemp</field></block></value>
+                        <next>
+                          <block type="component_method" id="s_aok">
+                            <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+                            <field name="COMPONENT_SELECTOR" id="s_aokc" decomposable="false">Notifier1</field>
+                            <value name="ARG0"><block type="text" id="s_aokt"><field name="TEXT">Published! Customers can see name, price, and photo.</field></block></value>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="s_refm" inline="false" x="20" y="1680">
+    <mutation component_type="Button" is_generic="false" instance_name="btnRefreshMenu" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="s_refmc" decomposable="false">btnRefreshMenu</field>
+    <statement name="DO">
+      <block type="component_method" id="s_rgf">
+        <mutation component_type="FirebaseDB" method_name="GetValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+        <field name="COMPONENT_SELECTOR" id="s_rgfc" decomposable="false">FirebaseDB1</field>
+        <value name="ARG0"><block type="text" id="s_rgft"><field name="TEXT">foods</field></block></value>
+        <value name="ARG1"><block type="lists_create_with" id="s_rgfd"><mutation items="0"></mutation></block></value>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="s_upd" inline="false" x="20" y="1800">
+    <mutation component_type="Button" is_generic="false" instance_name="btnUpdate" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="s_updc" decomposable="false">btnUpdate</field>
+    <statement name="DO">
+      <block type="component_method" id="s_uapp">
+        <mutation component_type="FirebaseDB" method_name="AppendValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+        <field name="COMPONENT_SELECTOR" id="s_uappc" decomposable="false">FirebaseDB1</field>
+        <value name="ARG0"><block type="text" id="s_uappt"><field name="TEXT">orderList</field></block></value>
+        <value name="ARG1">
+          <block type="text_join" id="s_uj">
+            <mutation items="3"></mutation>
+            <value name="ADD0">
+              <block type="component_set_get" id="s_usel">
+                <mutation component_type="ListView" set_or_get="get" property_name="Selection" is_generic="false" instance_name="lstOrders"></mutation>
+                <field name="COMPONENT_SELECTOR" id="s_uselc" decomposable="false">lstOrders</field>
+                <field name="PROP" id="s_uselp" decomposable="false">Selection</field>
+              </block>
+            </value>
+            <value name="ADD1"><block type="text" id="s_us"><field name="TEXT"> >> </field></block></value>
+            <value name="ADD2">
+              <block type="component_set_get" id="s_ust">
+                <mutation component_type="Spinner" set_or_get="get" property_name="Selection" is_generic="false" instance_name="spnStatus"></mutation>
+                <field name="COMPONENT_SELECTOR" id="s_ustc" decomposable="false">spnStatus</field>
+                <field name="PROP" id="s_ustp" decomposable="false">Selection</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="component_method" id="s_uok">
+            <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="s_uokc" decomposable="false">Notifier1</field>
+            <value name="ARG0"><block type="text" id="s_uokt"><field name="TEXT">Order status updated</field></block></value>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="s_vo" inline="false" x="20" y="2040">
+    <mutation component_type="Button" is_generic="false" instance_name="btnViewOrders" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="s_voc" decomposable="false">btnViewOrders</field>
+    <statement name="DO">
+      <block type="controls_openAnotherScreen" id="s_voo">
+        <value name="SCREEN"><block type="text" id="s_voot"><field name="TEXT">Screen_Orders</field></block></value>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="s_lo" inline="false" x="20" y="2160">
+    <mutation component_type="Button" is_generic="false" instance_name="btnLogout" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="s_loc" decomposable="false">btnLogout</field>
+    <statement name="DO">
+      <block type="controls_openAnotherScreen" id="s_loo">
+        <value name="SCREEN"><block type="text" id="s_loot"><field name="TEXT">Screen1</field></block></value>
+      </block>
+    </statement>
+  </block>
+</xml>

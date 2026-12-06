@@ -1,0 +1,262 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="global_declaration" id="aa_lat" x="520" y="20">
+    <field name="NAME">capturedLat</field>
+    <value name="VALUE"><block type="math_number" id="aa_latn"><field name="NUM">0</field></block></value>
+  </block>
+  <block type="global_declaration" id="aa_lng" x="520" y="80">
+    <field name="NAME">capturedLng</field>
+    <value name="VALUE"><block type="math_number" id="aa_lngn"><field name="NUM">0</field></block></value>
+  </block>
+  <block type="global_declaration" id="aa_rooms" x="520" y="140">
+    <field name="NAME">pendingRooms</field>
+    <value name="VALUE"><block type="lists_create_with" id="aa_roomsl"><mutation items="0"></mutation></block></value>
+  </block>
+  <block type="global_declaration" id="aa_row" x="520" y="200">
+    <field name="NAME">newRow</field>
+    <value name="VALUE"><block type="text" id="aa_rowt"><field name="TEXT"></field></block></value>
+  </block>
+
+  <block type="component_event" id="aa_back" inline="false" x="20" y="20">
+    <mutation component_type="Button" is_generic="false" instance_name="btnBack" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="aa_backc" decomposable="false">btnBack</field>
+    <statement name="DO">
+      <block type="controls_openAnotherScreen" id="aa_obo">
+        <value name="SCREEN"><block type="text" id="aa_obot"><field name="TEXT">Screen_AdminHub</field></block></value>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="aa_cap" inline="false" x="20" y="140">
+    <mutation component_type="Button" is_generic="false" instance_name="btnCapture" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="aa_capc" decomposable="false">btnCapture</field>
+    <statement name="DO">
+      <block type="component_set_get" id="aa_locon">
+        <mutation component_type="LocationSensor" set_or_get="set" property_name="Enabled" is_generic="false" instance_name="LocationSensor1"></mutation>
+        <field name="COMPONENT_SELECTOR" id="aa_loconc" decomposable="false">LocationSensor1</field>
+        <field name="PROP" id="aa_loconp" decomposable="false">Enabled</field>
+        <value name="VALUE"><block type="logic_boolean" id="aa_loconv"><field name="BOOL">TRUE</field></block></value>
+        <next>
+          <block type="component_set_get" id="aa_gpslbl">
+            <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblGps"></mutation>
+            <field name="COMPONENT_SELECTOR" id="aa_gpslblc" decomposable="false">lblGps</field>
+            <field name="PROP" id="aa_gpslblp" decomposable="false">Text</field>
+            <value name="VALUE"><block type="text" id="aa_gpslblt"><field name="TEXT">Waiting for GPS...</field></block></value>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="aa_loc" inline="false" x="20" y="320">
+    <mutation component_type="LocationSensor" is_generic="false" instance_name="LocationSensor1" event_name="LocationChanged"></mutation>
+    <field name="COMPONENT_SELECTOR" id="aa_locc" decomposable="false">LocationSensor1</field>
+    <statement name="DO">
+      <block type="lexical_variable_set" id="aa_setlat">
+        <mutation></mutation>
+        <field name="VAR">global capturedLat</field>
+        <value name="VALUE"><block type="lexical_variable_get" id="aa_evlat"><mutation></mutation><field name="VAR">latitude</field></block></value>
+        <next>
+          <block type="lexical_variable_set" id="aa_setlng">
+            <mutation></mutation>
+            <field name="VAR">global capturedLng</field>
+            <value name="VALUE"><block type="lexical_variable_get" id="aa_evlng"><mutation></mutation><field name="VAR">longitude</field></block></value>
+            <next>
+              <block type="component_set_get" id="aa_showgps">
+                <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblGps"></mutation>
+                <field name="COMPONENT_SELECTOR" id="aa_showgpsc" decomposable="false">lblGps</field>
+                <field name="PROP" id="aa_showgpsp" decomposable="false">Text</field>
+                <value name="VALUE">
+                  <block type="text_join" id="aa_gpsj">
+                    <mutation items="4"></mutation>
+                    <value name="ADD0"><block type="text" id="aa_gpst"><field name="TEXT">GPS: </field></block></value>
+                    <value name="ADD1"><block type="lexical_variable_get" id="aa_gpslat"><mutation></mutation><field name="VAR">global capturedLat</field></block></value>
+                    <value name="ADD2"><block type="text" id="aa_gpscomma"><field name="TEXT">, </field></block></value>
+                    <value name="ADD3"><block type="lexical_variable_get" id="aa_gpslng"><mutation></mutation><field name="VAR">global capturedLng</field></block></value>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="aa_save" inline="false" x="20" y="560">
+    <mutation component_type="Button" is_generic="false" instance_name="btnSave" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="aa_savec" decomposable="false">btnSave</field>
+    <statement name="DO">
+      <block type="controls_if" id="aa_saveif">
+        <mutation elseif="1" else="1"></mutation>
+        <value name="IF0">
+          <block type="logic_operation" id="aa_emptyor">
+            <field name="OP">OR</field>
+            <value name="A">
+              <block type="text_isEmpty" id="aa_ecode">
+                <value name="VALUE">
+                  <block type="component_set_get" id="aa_gcode">
+                    <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtCode"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="aa_gcodec" decomposable="false">txtCode</field>
+                    <field name="PROP" id="aa_gcodep" decomposable="false">Text</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <value name="B">
+              <block type="text_isEmpty" id="aa_ebldg">
+                <value name="VALUE">
+                  <block type="component_set_get" id="aa_gbldg">
+                    <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtBuilding"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="aa_gbldgc" decomposable="false">txtBuilding</field>
+                    <field name="PROP" id="aa_gbldgp" decomposable="false">Text</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="component_method" id="aa_a1">
+            <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="aa_a1c" decomposable="false">Notifier1</field>
+            <value name="ARG0"><block type="text" id="aa_a1t"><field name="TEXT">Fill code and building</field></block></value>
+          </block>
+        </statement>
+        <value name="IF1">
+          <block type="math_compare" id="aa_nogps">
+            <field name="OP">EQ</field>
+            <value name="A"><block type="lexical_variable_get" id="aa_nogpslat"><mutation></mutation><field name="VAR">global capturedLat</field></block></value>
+            <value name="B"><block type="math_number" id="aa_nogps0"><field name="NUM">0</field></block></value>
+          </block>
+        </value>
+        <statement name="DO1">
+          <block type="component_method" id="aa_a2">
+            <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="aa_a2c" decomposable="false">Notifier1</field>
+            <value name="ARG0"><block type="text" id="aa_a2t"><field name="TEXT">Capture GPS first</field></block></value>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="lexical_variable_set" id="aa_makerow">
+            <mutation></mutation>
+            <field name="VAR">global newRow</field>
+            <value name="VALUE">
+              <block type="text_join" id="aa_rowj">
+                <mutation items="15"></mutation>
+                <value name="ADD0">
+                  <block type="component_set_get" id="aa_rc">
+                    <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtCode"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="aa_rcc" decomposable="false">txtCode</field>
+                    <field name="PROP" id="aa_rcp" decomposable="false">Text</field>
+                  </block>
+                </value>
+                <value name="ADD1"><block type="text" id="aa_p1"><field name="TEXT">|</field></block></value>
+                <value name="ADD2">
+                  <block type="component_set_get" id="aa_rb">
+                    <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtBuilding"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="aa_rbc" decomposable="false">txtBuilding</field>
+                    <field name="PROP" id="aa_rbp" decomposable="false">Text</field>
+                  </block>
+                </value>
+                <value name="ADD3"><block type="text" id="aa_p2"><field name="TEXT">|</field></block></value>
+                <value name="ADD4">
+                  <block type="component_set_get" id="aa_rf">
+                    <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtFloor"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="aa_rfc" decomposable="false">txtFloor</field>
+                    <field name="PROP" id="aa_rfp" decomposable="false">Text</field>
+                  </block>
+                </value>
+                <value name="ADD5"><block type="text" id="aa_p3"><field name="TEXT">|</field></block></value>
+                <value name="ADD6">
+                  <block type="component_set_get" id="aa_rt">
+                    <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtType"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="aa_rtc" decomposable="false">txtType</field>
+                    <field name="PROP" id="aa_rtp" decomposable="false">Text</field>
+                  </block>
+                </value>
+                <value name="ADD7"><block type="text" id="aa_p4"><field name="TEXT">|</field></block></value>
+                <value name="ADD8">
+                  <block type="component_set_get" id="aa_rti">
+                    <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtTip"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="aa_rtic" decomposable="false">txtTip</field>
+                    <field name="PROP" id="aa_rtip" decomposable="false">Text</field>
+                  </block>
+                </value>
+                <value name="ADD9"><block type="text" id="aa_p5"><field name="TEXT">|</field></block></value>
+                <value name="ADD10"><block type="lexical_variable_get" id="aa_rlat"><mutation></mutation><field name="VAR">global capturedLat</field></block></value>
+                <value name="ADD11"><block type="text" id="aa_p6"><field name="TEXT">|</field></block></value>
+                <value name="ADD12"><block type="lexical_variable_get" id="aa_rlng"><mutation></mutation><field name="VAR">global capturedLng</field></block></value>
+                <value name="ADD13"><block type="text" id="aa_p7"><field name="TEXT">|</field></block></value>
+                <value name="ADD14">
+                  <block type="component_set_get" id="aa_rh">
+                    <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtHandler"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="aa_rhc" decomposable="false">txtHandler</field>
+                    <field name="PROP" id="aa_rhp" decomposable="false">Text</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="component_method" id="aa_getrooms">
+                <mutation component_type="FirebaseDB" method_name="GetValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+                <field name="COMPONENT_SELECTOR" id="aa_getroomsc" decomposable="false">FirebaseDB1</field>
+                <value name="ARG0"><block type="text" id="aa_getroomst"><field name="TEXT">rooms</field></block></value>
+                <value name="ARG1"><block type="lists_create_with" id="aa_getroomsd"><mutation items="0"></mutation></block></value>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="aa_got" inline="false" x="20" y="1100">
+    <mutation component_type="FirebaseDB" is_generic="false" instance_name="FirebaseDB1" event_name="GotValue"></mutation>
+    <field name="COMPONENT_SELECTOR" id="aa_gotc" decomposable="false">FirebaseDB1</field>
+    <statement name="DO">
+      <block type="controls_if" id="aa_isrooms">
+        <value name="IF0">
+          <block type="text_compare" id="aa_tagrooms">
+            <field name="OP">EQUAL</field>
+            <value name="TEXT1"><block type="lexical_variable_get" id="aa_tag"><mutation></mutation><field name="VAR">tag</field></block></value>
+            <value name="TEXT2"><block type="text" id="aa_tagt"><field name="TEXT">rooms</field></block></value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="lexical_variable_set" id="aa_setrooms">
+            <mutation></mutation>
+            <field name="VAR">global pendingRooms</field>
+            <value name="VALUE"><block type="lexical_variable_get" id="aa_val"><mutation></mutation><field name="VAR">value</field></block></value>
+            <next>
+              <block type="lists_add_items" id="aa_append">
+                <mutation items="1"></mutation>
+                <value name="LIST"><block type="lexical_variable_get" id="aa_appendl"><mutation></mutation><field name="VAR">global pendingRooms</field></block></value>
+                <value name="ITEM0"><block type="lexical_variable_get" id="aa_appendi"><mutation></mutation><field name="VAR">global newRow</field></block></value>
+                <next>
+                  <block type="component_method" id="aa_store">
+                    <mutation component_type="FirebaseDB" method_name="StoreValue" is_generic="false" instance_name="FirebaseDB1"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="aa_storec" decomposable="false">FirebaseDB1</field>
+                    <value name="ARG0"><block type="text" id="aa_storet"><field name="TEXT">rooms</field></block></value>
+                    <value name="ARG1"><block type="lexical_variable_get" id="aa_storev"><mutation></mutation><field name="VAR">global pendingRooms</field></block></value>
+                    <next>
+                      <block type="component_method" id="aa_ok">
+                        <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+                        <field name="COMPONENT_SELECTOR" id="aa_okc" decomposable="false">Notifier1</field>
+                        <value name="ARG0"><block type="text" id="aa_okt"><field name="TEXT">Room saved</field></block></value>
+                        <next>
+                          <block type="controls_openAnotherScreen" id="aa_go">
+                            <value name="SCREEN"><block type="text" id="aa_gotxt"><field name="TEXT">Screen_AdminHub</field></block></value>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+</xml>

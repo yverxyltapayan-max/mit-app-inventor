@@ -1,0 +1,198 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="global_declaration" id="dt_parts" x="520" y="20">
+    <field name="NAME">parts</field>
+    <value name="VALUE"><block type="lists_create_with" id="dt_partsl"><mutation items="0"></mutation></block></value>
+  </block>
+  <block type="global_declaration" id="dt_room" x="520" y="80">
+    <field name="NAME">roomRaw</field>
+    <value name="VALUE"><block type="text" id="dt_roomt"><field name="TEXT"></field></block></value>
+  </block>
+
+  <block type="component_event" id="dt_init" inline="false" x="20" y="20">
+    <mutation component_type="Form" is_generic="false" instance_name="Screen_Detail" event_name="Initialize"></mutation>
+    <field name="COMPONENT_SELECTOR" id="dt_initc" decomposable="false">Screen_Detail</field>
+    <statement name="DO">
+      <block type="lexical_variable_set" id="dt_load">
+        <mutation></mutation>
+        <field name="VAR">global roomRaw</field>
+        <value name="VALUE">
+          <block type="component_method" id="dt_get">
+            <mutation component_type="TinyDB" method_name="GetValue" is_generic="false" instance_name="TinyDB1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="dt_getc" decomposable="false">TinyDB1</field>
+            <value name="ARG0"><block type="text" id="dt_getk"><field name="TEXT">selectedRoom</field></block></value>
+            <value name="ARG1"><block type="text" id="dt_getd"><field name="TEXT"></field></block></value>
+          </block>
+        </value>
+        <next>
+          <block type="lexical_variable_set" id="dt_splitset">
+            <mutation></mutation>
+            <field name="VAR">global parts</field>
+            <value name="VALUE">
+              <block type="text_split" id="dt_split">
+                <value name="TEXT"><block type="lexical_variable_get" id="dt_splitt"><mutation></mutation><field name="VAR">global roomRaw</field></block></value>
+                <value name="AT"><block type="text" id="dt_splitat"><field name="TEXT">|</field></block></value>
+              </block>
+            </value>
+            <next>
+              <block type="component_set_get" id="dt_code">
+                <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblCode"></mutation>
+                <field name="COMPONENT_SELECTOR" id="dt_codec" decomposable="false">lblCode</field>
+                <field name="PROP" id="dt_codep" decomposable="false">Text</field>
+                <value name="VALUE">
+                  <block type="lists_select_item" id="dt_codei">
+                    <value name="LIST"><block type="lexical_variable_get" id="dt_codel"><mutation></mutation><field name="VAR">global parts</field></block></value>
+                    <value name="NUM"><block type="math_number" id="dt_coden"><field name="NUM">1</field></block></value>
+                  </block>
+                </value>
+                <next>
+                  <block type="component_set_get" id="dt_bldg">
+                    <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblBuilding"></mutation>
+                    <field name="COMPONENT_SELECTOR" id="dt_bldgc" decomposable="false">lblBuilding</field>
+                    <field name="PROP" id="dt_bldgp" decomposable="false">Text</field>
+                    <value name="VALUE">
+                      <block type="lists_select_item" id="dt_bldgi">
+                        <value name="LIST"><block type="lexical_variable_get" id="dt_bldgl"><mutation></mutation><field name="VAR">global parts</field></block></value>
+                        <value name="NUM"><block type="math_number" id="dt_bldgn"><field name="NUM">2</field></block></value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="component_set_get" id="dt_floor">
+                        <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblFloor"></mutation>
+                        <field name="COMPONENT_SELECTOR" id="dt_floorc" decomposable="false">lblFloor</field>
+                        <field name="PROP" id="dt_floorp" decomposable="false">Text</field>
+                        <value name="VALUE">
+                          <block type="text_join" id="dt_floorj">
+                            <mutation items="2"></mutation>
+                            <value name="ADD0"><block type="text" id="dt_floort"><field name="TEXT">Floor </field></block></value>
+                            <value name="ADD1">
+                              <block type="lists_select_item" id="dt_floori">
+                                <value name="LIST"><block type="lexical_variable_get" id="dt_floorl"><mutation></mutation><field name="VAR">global parts</field></block></value>
+                                <value name="NUM"><block type="math_number" id="dt_floorn"><field name="NUM">3</field></block></value>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="component_set_get" id="dt_type">
+                            <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblType"></mutation>
+                            <field name="COMPONENT_SELECTOR" id="dt_typec" decomposable="false">lblType</field>
+                            <field name="PROP" id="dt_typep" decomposable="false">Text</field>
+                            <value name="VALUE">
+                              <block type="lists_select_item" id="dt_typei">
+                                <value name="LIST"><block type="lexical_variable_get" id="dt_typel"><mutation></mutation><field name="VAR">global parts</field></block></value>
+                                <value name="NUM"><block type="math_number" id="dt_typen"><field name="NUM">4</field></block></value>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="component_set_get" id="dt_tip">
+                                <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblTip"></mutation>
+                                <field name="COMPONENT_SELECTOR" id="dt_tipc" decomposable="false">lblTip</field>
+                                <field name="PROP" id="dt_tipp" decomposable="false">Text</field>
+                                <value name="VALUE">
+                                  <block type="lists_select_item" id="dt_tipi">
+                                    <value name="LIST"><block type="lexical_variable_get" id="dt_tipl"><mutation></mutation><field name="VAR">global parts</field></block></value>
+                                    <value name="NUM"><block type="math_number" id="dt_tipn"><field name="NUM">5</field></block></value>
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="component_set_get" id="dt_hand">
+                                    <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblHandler"></mutation>
+                                    <field name="COMPONENT_SELECTOR" id="dt_handc" decomposable="false">lblHandler</field>
+                                    <field name="PROP" id="dt_handp" decomposable="false">Text</field>
+                                    <value name="VALUE">
+                                      <block type="text_join" id="dt_handj">
+                                        <mutation items="2"></mutation>
+                                        <value name="ADD0"><block type="text" id="dt_handt"><field name="TEXT">Handled by </field></block></value>
+                                        <value name="ADD1">
+                                          <block type="lists_select_item" id="dt_handi">
+                                            <value name="LIST"><block type="lexical_variable_get" id="dt_handl"><mutation></mutation><field name="VAR">global parts</field></block></value>
+                                            <value name="NUM"><block type="math_number" id="dt_handn"><field name="NUM">8</field></block></value>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="dt_fav" inline="false" x="20" y="700">
+    <mutation component_type="Button" is_generic="false" instance_name="btnFavorite" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="dt_favc" decomposable="false">btnFavorite</field>
+    <statement name="DO">
+      <block type="component_method" id="dt_storefav">
+        <mutation component_type="TinyDB" method_name="StoreValue" is_generic="false" instance_name="TinyDB1"></mutation>
+        <field name="COMPONENT_SELECTOR" id="dt_storefavc" decomposable="false">TinyDB1</field>
+        <value name="ARG0"><block type="text" id="dt_storefavk"><field name="TEXT">favoriteRoom</field></block></value>
+        <value name="ARG1"><block type="lexical_variable_get" id="dt_storefavv"><mutation></mutation><field name="VAR">global roomRaw</field></block></value>
+        <next>
+          <block type="component_method" id="dt_favalert">
+            <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notifier1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="dt_favalertc" decomposable="false">Notifier1</field>
+            <value name="ARG0"><block type="text" id="dt_favalertt"><field name="TEXT">Saved as favorite</field></block></value>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="dt_maps" inline="false" x="20" y="880">
+    <mutation component_type="Button" is_generic="false" instance_name="btnMaps" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="dt_mapsc" decomposable="false">btnMaps</field>
+    <statement name="DO">
+      <block type="component_set_get" id="dt_uri">
+        <mutation component_type="ActivityStarter" set_or_get="set" property_name="DataUri" is_generic="false" instance_name="ActivityStarter1"></mutation>
+        <field name="COMPONENT_SELECTOR" id="dt_uric" decomposable="false">ActivityStarter1</field>
+        <field name="PROP" id="dt_urip" decomposable="false">DataUri</field>
+        <value name="VALUE">
+          <block type="text_join" id="dt_urij">
+            <mutation items="4"></mutation>
+            <value name="ADD0"><block type="text" id="dt_urit"><field name="TEXT">https://www.openstreetmap.org/?mlat=</field></block></value>
+            <value name="ADD1">
+              <block type="lists_select_item" id="dt_urilat">
+                <value name="LIST"><block type="lexical_variable_get" id="dt_urilatl"><mutation></mutation><field name="VAR">global parts</field></block></value>
+                <value name="NUM"><block type="math_number" id="dt_urilatn"><field name="NUM">6</field></block></value>
+              </block>
+            </value>
+            <value name="ADD2"><block type="text" id="dt_uricomma"><field name="TEXT">&amp;mlon=</field></block></value>
+            <value name="ADD3">
+              <block type="lists_select_item" id="dt_urilng">
+                <value name="LIST"><block type="lexical_variable_get" id="dt_urilngl"><mutation></mutation><field name="VAR">global parts</field></block></value>
+                <value name="NUM"><block type="math_number" id="dt_urilngn"><field name="NUM">7</field></block></value>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="component_method" id="dt_start">
+            <mutation component_type="ActivityStarter" method_name="StartActivity" is_generic="false" instance_name="ActivityStarter1"></mutation>
+            <field name="COMPONENT_SELECTOR" id="dt_startc" decomposable="false">ActivityStarter1</field>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+
+  <block type="component_event" id="dt_back" inline="false" x="20" y="1100">
+    <mutation component_type="Button" is_generic="false" instance_name="btnBack" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR" id="dt_backc" decomposable="false">btnBack</field>
+    <statement name="DO">
+      <block type="controls_openAnotherScreen" id="dt_obo">
+        <value name="SCREEN"><block type="text" id="dt_obot"><field name="TEXT">Screen_Dashboard</field></block></value>
+      </block>
+    </statement>
+  </block>
+</xml>
